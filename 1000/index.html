@@ -180,19 +180,19 @@ const R={
  match:{label:"COLOR GATE",unit:"px",strict:14,min:6,assist:4,tighten:2,lvl:1,maxAssist:24,range:200,instruction:"HIT THE COLOR GATE"},
  lead_drop:{label:"LEAD DROP",unit:"px",strict:9,min:3,assist:2,tighten:1,lvl:.5,maxAssist:14,range:110,instruction:"DROP ON THE CENTER"},
  needle:{label:"NEEDLE",unit:"px",strict:7,min:2,assist:2,tighten:1,lvl:.5,maxAssist:12,range:90,instruction:"FIND THE NARROW ZONE"},
- tangent_shot:{label:"TANGENT SHOT",unit:"px",strict:8,min:3,assist:2,tighten:1,lvl:.5,maxAssist:14,range:82,instruction:"FIRE THROUGH THE TARGET"},
+ tangent_shot:{label:"TANGENT SHOT",unit:"px",strict:18,min:8,assist:2,tighten:1,lvl:.5,maxAssist:14,range:82,instruction:"FIRE THROUGH THE TARGET"},
  ghost_fit:{label:"GHOST FIT",unit:"px",strict:6,min:2,assist:2,tighten:1,lvl:.5,maxAssist:12,range:46,instruction:"MATCH THE GHOST"},
  ripple_lock:{label:"RIPPLE LOCK",unit:"px",strict:7,min:2,assist:2,tighten:1,lvl:.5,maxAssist:13,range:74,instruction:"SEND THE RIPPLE INTO THE LOCK"},
  brake:{label:"BRAKE PERFECT",unit:"px",strict:35,min:10,assist:0,tighten:0,lvl:0,maxAssist:0,range:200,instruction:"STOP THE BALL ON THE TARGET"},
- split:{label:"SPLIT FLASH",unit:"%",strict:3,min:1,assist:0,tighten:0,lvl:0,maxAssist:0,range:50,instruction:"CUT THE SHAPE 50 / 50"},
+ split:{label:"SPLIT FLASH",unit:"%",strict:4.5,min:2,assist:0,tighten:0,lvl:0,maxAssist:0,range:50,instruction:"CUT THE SHAPE 50 / 50"},
  drop:{label:"LAST DROP",unit:"%",strict:4,min:1,assist:0,tighten:0,lvl:0,maxAssist:0,range:100,instruction:"FILL TO THE LINE"},
- gravity:{label:"GRAVITY SEAM",unit:"px",strict:34,min:10,assist:0,tighten:0,lvl:0,maxAssist:0,range:150,instruction:"FLIP GRAVITY THROUGH THE SLIT"},
+ gravity:{label:"GRAVITY SEAM",unit:"px",strict:54,min:30,assist:0,tighten:0,lvl:0,maxAssist:0,range:150,instruction:"FLIP GRAVITY THROUGH THE SLIT"},
  ribbon:{label:"RIBBON LIMIT",unit:"px",strict:10,min:2,assist:0,tighten:0,lvl:0,maxAssist:0,range:150,instruction:"LAY THE RIBBON ON THE BAND"},
  wire:{label:"FIL SANS TOUCHER",unit:"px",strict:30,min:10,assist:0,tighten:0,lvl:0,maxAssist:0,range:100,instruction:"SLIDE WITHOUT TOUCHING"},
- memory:{label:"SOUVENIR COURT",unit:"px",strict:34,min:10,assist:0,tighten:0,lvl:0,maxAssist:0,range:100,instruction:"REMEMBER THE DOTS"},
+ memory:{label:"SOUVENIR COURT",unit:"px",strict:48,min:28,assist:0,tighten:0,lvl:0,maxAssist:0,range:100,instruction:"REMEMBER THE DOTS"},
  sort:{label:"TRI ÉCLAIR",unit:"ms",strict:1300,min:300,assist:0,tighten:0,lvl:0,maxAssist:0,range:1000,instruction:"SORT LEFT / RIGHT"},
- deflect:{label:"UN SEUL TRAIT",unit:"px",strict:39,min:10,assist:0,tighten:0,lvl:0,maxAssist:0,range:100,instruction:"DRAW ONE LINE"},
- echo:{label:"ECHO TAP",unit:"ms",strict:120,min:60,assist:0,tighten:0,lvl:0,maxAssist:0,range:300,instruction:"TAP ON THE MISSING BEAT"},
+ deflect:{label:"UN SEUL TRAIT",unit:"px",strict:66,min:30,assist:0,tighten:0,lvl:0,maxAssist:0,range:100,instruction:"DRAW ONE LINE"},
+ echo:{label:"ECHO TAP",unit:"ms",strict:200,min:100,assist:0,tighten:0,lvl:0,maxAssist:0,range:300,instruction:"TAP ON THE MISSING BEAT"},
  bridge:{label:"DROP BRIDGE",unit:"px",strict:32,min:16,assist:0,tighten:0,lvl:0,maxAssist:0,range:100,instruction:"HOLD, THEN RELEASE"},
  flipper:{label:"FLIP POINT",unit:"px",strict:31,min:14,assist:0,tighten:0,lvl:0,maxAssist:0,range:100,instruction:"FLIP INTO THE BASKET"},
  chain:{label:"CHAIN PERFECT",unit:"",strict:1,min:1,assist:0,tighten:0,lvl:0,maxAssist:0,range:1,instruction:"ONE TAP CHAIN REACTION"},
@@ -204,7 +204,7 @@ const R={
  balance:{label:"EDGE BALANCE",unit:"px",strict:12,min:6,assist:0,tighten:0,lvl:0,maxAssist:0,range:100,instruction:"TAP WHEN IT IS LEVEL"},
  snake:{label:"SERPENT",unit:"pas",strict:10,min:10,assist:0,tighten:0,lvl:0,maxAssist:0,range:10,instruction:"EAT THE APPLES"},
  tetris:{label:"TETRIS",unit:"px",strict:17,min:10,assist:0,tighten:0,lvl:0,maxAssist:0,range:34,instruction:"DROP INTO THE HOLE"},
- blind_zero:{label:"BLIND ZERO",unit:"ms",strict:55,min:20,assist:10,tighten:6,lvl:5,maxAssist:65,range:1250,instruction:"TAP AS CLOSE TO 0.00 AS POSSIBLE"}
+ blind_zero:{label:"BLIND ZERO",unit:"ms",strict:150,min:60,assist:10,tighten:6,lvl:5,maxAssist:65,range:1250,instruction:"TAP AS CLOSE TO 0.00 AS POSSIBLE"}
 };
 const HELP={
  tangent_shot:["TOUCHE QUAND LE POINT BLANC TRAVERSE L’ANNEAU VERT.","Réussi : le centre du point passe dans l’anneau."],
@@ -366,7 +366,7 @@ const MECH=[
   if(g.holding&&!s.stopped){x.fillStyle='rgba(255,46,76,.35)';x.beginPath();x.arc(s.x,y,20,0,7);x.fill();}
   x.fillStyle=g.resColor||C.fg;x.beginPath();x.arc(s.x,y,9,0,7);x.fill();}},
 {id:'echo',name:'ECHO TAP',icon:'⋯',rule:'Deux éclairs, même rythme. Tape quand le troisième devrait arriver.',hint:'ÉCOUTE LE RYTHME, PUIS TAPE',
- init(L,sp){const I=[900,700,450][L]/sp;return{I,t0:600,L,tol:[120,90,60][L],flashes:[],tap:null,dist:L===2};},
+ init(L,sp){const I=[900,700,450][L]/sp;return{I,t0:600,L,tol:[200,150,110][L],flashes:[],tap:null,dist:L===2};},
  down(s,t,g){if(t<s.t0+s.I){s.tap=t;g.finish({err:Infinity,tol:s.tol,unit:'MS',detail:'TROP TÔT : ATTENDS LE 2E ÉCLAIR'});return;}s.tap=t;const e=t-(s.t0+2*s.I);g.finish({err:Math.abs(e),signed:e,tol:s.tol,unit:'MS',detail:e>0?`EN RETARD +${e.toFixed(0)} MS`:`EN AVANCE ${e.toFixed(0)} MS`});},
  update(s,t,dt,g){for(const k of [0,1]){const ft=s.t0+k*s.I;if(t>=ft&&!s.flashes.includes(k)){s.flashes.push(k);SND.flash();buzz(15);}}
   if(s.dist&&t>=s.t0+1.5*s.I&&!s.flashes.includes(9)){s.flashes.push(9);}
@@ -384,7 +384,7 @@ const MECH=[
   if(s.tap!=null){const px=x0+(s.tap-s.t0)*ms2px;x.fillStyle=g.resColor||C.fg;x.beginPath();x.moveTo(px,ty+18);x.lineTo(px-7,ty+30);x.lineTo(px+7,ty+30);x.fill();}}},
 {id:'split',name:'SPLIT FLASH',icon:'◧',rule:'La lame balaie la forme. Tape pour la couper en deux moitiés égales.',hint:'TAPE POUR COUPER À 50 %',
  init(L,sp,g){const P=[[[-100,-60],[100,-60],[100,60],[-100,60]],[[-100,-70],[20,-70],[110,70],[-100,70]],[[-110,-40],[-30,-80],[60,-50],[110,30],[20,80],[-90,60]]][L];
-  const xs=P.map(p=>p[0]);return{P,L,min:Math.min(...xs)-18,max:Math.max(...xs)+18,spd:[120,200,280][L]*sp,tol:[3,2,1.2][L],c:null,cut:null};},
+  const xs=P.map(p=>p[0]);return{P,L,min:Math.min(...xs)-18,max:Math.max(...xs)+18,spd:[120,200,280][L]*sp,tol:[4.5,3.2,2][L],c:null,cut:null};},
  down(s,t,g){const c=s.cur;const tot=polyArea(s.P),left=polyArea(clipLeft(s.P,c));const pct=left/tot*100;s.cut=c;s.pct=pct;SND.cut();const e=pct-50;g.finish({err:Math.abs(e),tol:s.tol,unit:'%',fmt:2,detail:`${pct.toFixed(2)} % / ${(100-pct).toFixed(2)} %`});},
  update(s,t){s.cur=s.cut!=null?s.cut:s.min+pingpong(t/1000*s.spd,s.max-s.min);},
  draw(s,x,g){const cx=g.W/2,cy=g.cy-20;const path=(p)=>{x.beginPath();p.forEach(([a,b],i)=>i?x.lineTo(cx+a,cy+b):x.moveTo(cx+a,cy+b));x.closePath();};
@@ -412,7 +412,7 @@ const MECH=[
   x.fillStyle='#5ce1ff';s.drops.forEach(d=>{const yy=top-40+d.y;if(yy<top+gh-lh)x.fillRect(cx-2,yy,4,8);});
   x.fillStyle='#3a3a44';x.fillRect(cx-14,top-48,28,10);}},
 {id:'gravity',name:'GRAVITY SEAM',icon:'⇅',rule:'Le point tombe. Tape une fois pour inverser la gravité et passer par la fente.',hint:'UN SEUL TAP : INVERSE LA GRAVITÉ',
- init(L,sp,g){const x0=40,xw=g.W-60,vx=[150,210,260][L]*sp,T=(xw-x0)/vx,D=[60,80,100][L],u=1-Math.SQRT1_2,G=D/((u*T)**2),h=[80,68,52][L];return{L,x0,xw,vx,T,G,h,tol:h/2-6,t1:null,trail:[],done:false};},
+ init(L,sp,g){const x0=40,xw=g.W-60,vx=[150,210,260][L]*sp,T=(xw-x0)/vx,D=[60,80,100][L],u=1-Math.SQRT1_2,G=D/((u*T)**2),h=[120,100,80][L];return{L,x0,xw,vx,T,G,h,tol:h/2-6,t1:null,trail:[],done:false};},
  down(s,t){if(s.t1==null&&t>0)s.t1=t/1000;},
  yAt(s,tt){const G=s.G;if(s.t1==null||tt<=s.t1)return G*tt*tt/2;const t1=s.t1,d=tt-t1;return G*t1*t1/2+G*t1*d-G*d*d/2;},
  update(s,t,dt,g){if(s.done)return;const tt=Math.max(0,t/1000),x=s.x0+s.vx*tt,y=this.yAt(s,tt);s.x=x;s.y=y;s.trail.push([x,y]);
@@ -458,7 +458,7 @@ const MECH=[
   if(s.fail){x.strokeStyle=C.red;x.lineWidth=4;const[f0,f1]=s.fail;x.beginPath();x.moveTo(f0-9,f1-9);x.lineTo(f0+9,f1+9);x.moveTo(f0+9,f1-9);x.lineTo(f0-9,f1+9);x.stroke();}
   x.lineCap='butt';x.lineJoin='miter';}},
 {id:'memory',free:true,maxT:20000,
- init(L,sp,g){const n=[3,4,5][L],show=[1500,1250,1000][L]/Math.min(1,sp),tol=[34,28,22][L],D=[];let k=0;
+ init(L,sp,g){const n=[3,4,5][L],show=[1500,1250,1000][L]/Math.min(1,sp),tol=[48,40,32][L],D=[];let k=0;
   while(D.length<n&&k<800){k++;const p=[50+Math.random()*(g.W-100),g.H*.26+Math.random()*(g.H*.48)];if(D.every(q=>Math.hypot(q[0]-p[0],q[1]-p[1])>95))D.push(p);}
   return{L,D,n:D.length,t0:350,show,tol,taps:[],used:[]};},
  down(s,t,g){if(g.px==null||t<s.t0+s.show)return;let bi=-1,bd=1e9;s.D.forEach((p,i)=>{if(s.used.includes(i))return;const d=Math.hypot(p[0]-g.px,p[1]-g.py);if(d<bd){bd=d;bi=i;}});
@@ -491,7 +491,7 @@ const MECH=[
   s.fly.forEach(f=>{const k=Math.min(1,(t-f.t0)/220),tx=f.side==='L'?16+bw/2:g.W/2+8+bw/2,ty=by+bh/2;if(k<1||!f.ok)shape(f.c,g.W/2+(tx-g.W/2)*k,cy+(ty-cy)*k,30*(1-.5*k));});
   if(!s.done&&g.state==='RUNNING'&&t>=s.shownAt){const it=s.items[s.i],left=1-(t-s.shownAt)/s.win;shape(it,g.W/2,cy,32);x.strokeStyle=left<.3?C.red:C.fg;x.lineWidth=3;x.beginPath();x.arc(g.W/2,cy,46,-Math.PI/2,-Math.PI/2+2*Math.PI*Math.max(0,left));x.stroke();}}},
 {id:'deflect',free:true,maxT:20000,
- init(L,sp,g){const W=g.W,top=g.H*.24,floor=g.H*.80,x0=W*[.28,.3,.22][L],xt=W*[.74,.72,.8][L],tw=W*[.2,.14,.1][L],maxL=W*[.35,.28,.22][L],v=W*[.65,.9,1.15][L]*sp,dir=L===2?[.3,1]:[0,1],m=Math.hypot(dir[0],dir[1]);
+ init(L,sp,g){const W=g.W,top=g.H*.24,floor=g.H*.80,x0=W*[.28,.3,.22][L],xt=W*[.74,.72,.8][L],tw=W*[.34,.26,.18][L],maxL=W*[.35,.28,.22][L],v=W*[.65,.9,1.15][L]*sp,dir=L===2?[.3,1]:[0,1],m=Math.hypot(dir[0],dir[1]);
   return{L,top,floor,x0,xt,tw,tol:tw/2,maxL,v,d:[dir[0]/m,dir[1]/m],A:null,B:null,phase:'wait',p:[x0,top],trail:[[x0,top]],bounced:false,hit:null};},
  down(s,t,g){if(s.phase!=='wait'||g.px==null)return;s.A=[g.px,g.py];s.B=[g.px,g.py];s.phase='draw';},
  move(s,t,g){if(s.phase!=='draw')return;let dx=g.px-s.A[0],dy=g.py-s.A[1];const l=Math.hypot(dx,dy);if(l>s.maxL){dx*=s.maxL/l;dy*=s.maxL/l;}s.B=[s.A[0]+dx,s.A[1]+dy];},
