@@ -181,5 +181,5 @@ let TH=null; // 3D background theme of the open classic
 function open(g){el();id=g;TH=window.AMB?window.AMB.bg.theme('classic_'+g,1):null;if(K.music)K.music(g);root.hidden=false;start();cancelAnimationFrame(raf);last=performance.now();raf=requestAnimationFrame(loop);}
 function close(){root.hidden=true;cancelAnimationFrame(raf);S=null;K.showHome('train');}
 window.__cl={open,close,GAMES,ORDER,get S(){return S},best:g=>((K.META.cbest||{})[g]||0)};
-const hm=document.getElementById('home');if(hm&&!hm.hidden)K.showHome();
+const hm=document.getElementById('home'),ov=document.getElementById('ov');if(hm&&!hm.hidden&&(!ov||ov.hidden))K.showHome();  // never close a card that is open (e.g. the daily result)
 })();

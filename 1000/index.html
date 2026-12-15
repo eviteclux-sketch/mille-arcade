@@ -775,11 +775,13 @@ function jourCard(){const j=META.jour,d=j.d,st=jStreak();
  <div class="title" style="padding:0;font-size:46px;line-height:52px">${j.total.toLocaleString('fr-FR')}<span style="font-size:17px;color:var(--mfg)"> / 5 000</span></div>
  <div class="ex" style="padding:0;margin-top:2px;color:#fff;font-weight:800">🔥 Série : ${st} jour${st>1?'s':''} d’affilée</div>${fr}
  <div class="ex" style="padding:0;margin-top:2px" id="jrk"></div>
- ${SHARE_OK?'<button class="btnp wide" data-act="shareJour" style="font-size:16px;padding:18px;margin-top:16px">📲 DÉFIE TES POTES</button>':''}
+ ${SHARE_OK?(lgList().length?`<button class="btnp wide" data-act="shareLeague" style="font-size:16px;padding:18px;margin-top:16px">📲 ENVOYER À LA LIGUE « ${esc(lgList()[0].n)} »</button><button class="btnw" data-act="shareJour">📲 DÉFIER D’AUTRES POTES</button>`
+  :'<button class="btnp wide" data-act="shareJour" style="font-size:16px;padding:18px;margin-top:16px">📲 DÉFIE TES POTES</button><button class="btnw" data-act="newLeague" style="border-color:#FFD54A;color:#FFD54A">👥 CRÉE UNE LIGUE POUR TON GROUPE</button>'):''}
  ${jourPending?`<div style="display:flex;gap:8px;margin-top:12px"><input id="pseudo" maxlength="16" placeholder="Ton pseudo (classement)" value="${esc(META.name)}" style="flex:1;min-width:0;background:#000;color:#fff;border:1px solid var(--muted);border-radius:12px;padding:13px;font:700 15px Inter,sans-serif"><button class="btnw" style="width:auto;margin:0;padding:13px 16px" data-act="jourName">OK</button></div>`:''}
  <button class="btnw" data-act="defi">⚡ CONTINUER À JOUER · DÉFI CASE ${(META.dcase||0)+1}</button>
  <button class="btnw" data-act="home">🏠 ACCUEIL</button>
- <div class="lb" id="lb"></div><div class="ex" style="padding:0;margin-top:10px">Prochain défi du jour dans ${untilMidnight()}</div>`);
+ <div class="lb" id="lgb"></div><div class="lb" id="lb"></div><div class="ex" style="padding:0;margin-top:10px">Prochain défi du jour dans ${untilMidnight()}</div>`);
+ if(SHARE_OK&&lgList().length)lgBoard($('lgb'),lgList()[0],d);
  sbRpc('jour_rank',{d,s:j.total}).then(r=>{const x=Array.isArray(r)?r[0]:r,el=$('jrk');if(el&&x&&x.rank)el.textContent=`Tu es n°${x.rank} sur ${x.total} joueur${x.total>1?'s':''} aujourd’hui`;});
  sbRpc('jour_top',{d,n:5}).then(rows=>{const el=$('lb');if(!el||!Array.isArray(rows)||!rows.length)return;el.innerHTML='<div class="eyebrow" style="margin:16px 0 2px;font-size:11px">🏆 MEILLEURS DU JOUR</div>'+rows.map((r,i)=>`<div class="row${META.name&&r.pseudo===META.name?' me':''}"><span>${i<3?['🥇','🥈','🥉'][i]:(i+1)+'.'} ${esc(r.pseudo)}</span><b>${(r.score||0).toLocaleString('fr-FR')}</b></div>`).join('');});}
 function doShare(text){ev('challenge_sent',{game:'jour'});
@@ -791,6 +793,35 @@ function shareJour(){jourSubmit();const j=META.jour,st=jStreak();
  doShare(`📅 Défi du jour n°${j.d} · 1.000\n${jourGrid(j.res)}  ${j.total.toLocaleString('fr-FR')} / 5 000\n🔥 ${st} jour${st>1?'s':''} d’affilée\nUn seul doigt. Tu fais mieux ? 👉 ${jourLink(true)}`);}
 function shareDefi(){defiSubmit();
  doShare(`⚡ J’ai atteint la case ${D?D.k+1:1} du Défi 1.000 (${(D?D.score:0).toLocaleString('fr-FR')} points).\nUn seul doigt. Tu fais mieux ? 👉 ${jourLink(false)}`);}
+// ---------- leagues: a private daily ranking for a group (WhatsApp group, colleagues, a creator's community) ----------
+const LG_ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const lgList=()=>Array.isArray(META.leagues)?META.leagues:(META.leagues=[]);
+const lgLink=l=>`https://jeux.eviteclux.com/1000/?l=${l.c}&ln=${encodeURIComponent(l.n)}&src=ligue`;
+function sbIns(table,body){try{return fetch(SB.url+'/rest/v1/'+table,{method:'POST',headers:{apikey:SB.key,'Content-Type':'application/json',Prefer:'return=minimal,resolution=ignore-duplicates'},body:JSON.stringify(body),keepalive:true}).then(r=>r.ok).catch(()=>false);}catch(e){return Promise.resolve(false);}}
+function lgJoin(c,n){c=String(c||'').toUpperCase();if(!/^[A-Z0-9]{6}$/.test(c))return;const L=lgList();
+ if(!L.some(l=>l.c===c)){L.unshift({c,n:String(n||'Ma ligue').replace(/[<>&"]/g,'').slice(0,40)});META.leagues=L.slice(0,5);saveMeta();
+  sbIns('jour_league_members',{code:c,player:PID});ev('challenge_open',{game:'ligue_'+c});
+  sbRpc('league_info',{c}).then(r=>{const x=Array.isArray(r)?r[0]:r;if(x&&x.name){const l=lgList().find(q=>q.c===c);if(l){l.n=x.name;saveMeta();}}});
+  setTimeout(()=>toast(`👥 Tu rejoins la ligue « ${lgList()[0].n} »`),600);}}
+function lgNew(){overlay(`<div class="eyebrow">👥 CRÉE TA LIGUE</div><div class="title" style="padding:0;font-size:24px;line-height:30px">Un classement rien que pour ton groupe</div>
+ <div class="ex" style="padding:0;margin-top:6px">Le même défi pour tout le monde chaque jour. Le meilleur du groupe est couronné 👑.</div>
+ <input id="lgname" maxlength="40" placeholder="Ex. : Les gars du chantier" style="width:100%;margin-top:14px;background:#000;color:#fff;border:1px solid var(--muted);border-radius:12px;padding:14px;font:700 16px Inter,sans-serif">
+ ${META.name?'':`<input id="lgme" maxlength="16" placeholder="Ton pseudo" style="width:100%;margin-top:8px;background:#000;color:#fff;border:1px solid var(--muted);border-radius:12px;padding:14px;font:700 16px Inter,sans-serif">`}
+ <button class="btnp wide" data-act="mkLeague" style="font-size:16px;padding:18px;margin-top:12px">CRÉER ET INVITER LE GROUPE</button><button class="btnw" data-act="home">ANNULER</button>`);
+ setTimeout(()=>{const e=$('lgname');if(e)e.focus();},50);}
+function lgMake(){const e=$('lgname'),n=(e&&e.value||'').replace(/[<>&"]/g,'').trim().slice(0,40);if(!n){toast('Donne un nom à ta ligue');return;}
+ const me=$('lgme');if(me&&me.value.trim()){META.name=me.value.trim().replace(/[<>&"]/g,'').slice(0,16);saveMeta();}
+ let c='';const r=new Uint32Array(6);(crypto.getRandomValues?crypto.getRandomValues(r):r.forEach((_,i)=>r[i]=Math.random()*1e9));for(const x of r)c+=LG_ABC[x%LG_ABC.length];
+ const L=lgList();L.unshift({c,n});META.leagues=L.slice(0,5);saveMeta();
+ sbIns('jour_leagues',{code:c,name:n,creator:PID}).then(()=>sbIns('jour_league_members',{code:c,player:PID}));ev('challenge_sent',{game:'ligue_new'});
+ if(jourPending)jourSubmit();lgShare(L[0],true);}
+function lgShare(l,fresh){const j=META.jour,d=dayNum(),played=j&&j.d===d&&j.done;
+ doShare(fresh?`👥 Je vous ai créé la ligue « ${l.n} » sur 1.000.\nChaque jour : 5 jeux à un doigt, 1 seul essai, un classement rien que pour nous. 👑 Le meilleur du jour est couronné.\n${played?`Mon score du jour : ${j.total.toLocaleString('fr-FR')} / 5 000. `:''}À vous 👉 ${lgLink(l)}`
+  :`👥 Ligue « ${l.n} » · Défi du jour n°${d}\n${played?`${jourGrid(j.res)}  ${j.total.toLocaleString('fr-FR')} / 5 000\n`:''}À vous 👉 ${lgLink(l)}`);}
+function lgBoard(el,l,d){sbRpc('league_day',{c:l.c,d}).then(rows=>{if(!el)return;const me=META.name;
+  const list=Array.isArray(rows)&&rows.length?rows.map((r,i)=>`<div class="row${me&&r.pseudo===me?' me':''}"><span>${i===0?'👑':(i+1)+'.'} ${esc(r.pseudo)}</span><b>${(r.score||0).toLocaleString('fr-FR')}</b></div>`).join(''):`<div class="ex" style="padding:0">Personne n’a encore joué aujourd’hui : invite le groupe !</div>`;
+  el.innerHTML=`<div class="eyebrow" style="margin:16px 0 2px;font-size:11px">👥 LIGUE « ${esc(l.n)} » · AUJOURD’HUI</div>${list}<div class="ex" style="padding:0;margin-top:4px" id="lgk_${l.c}"></div>`;
+  sbRpc('league_crowns',{c:l.c}).then(cr=>{const k=$('lgk_'+l.c);if(k&&Array.isArray(cr)&&cr.length)k.textContent='👑 Couronnes : '+cr.slice(0,3).map(x=>`${x.pseudo} ${x.wins}`).join(' · ');});});}
 function dailyCfg(){const k=todayKey();let h=0;for(const ch of k)h=(h*31+ch.charCodeAt(0))>>>0;const ids=GAME_IDS.filter(i=>i!=='time'&&!LAB_IDS.has(i));const id=ids[h%ids.length];return{id,tier:2,targetMs:tierTargetMs(2),thr:strictThr(id,2)};}
 function buildRound(){
  let idx,tier,thr;
@@ -1052,6 +1083,9 @@ const ACT={
  daily(){jourStart();},
  jour(){jourStart();},
  shareJour(){shareJour();},
+ shareLeague(){jourSubmit();lgShare(lgList()[0],false);},
+ newLeague(){lgNew();},
+ mkLeague(){lgMake();},
  shareDefi(){shareDefi();},
  jourName(){jourSubmit();toast('✔ Score enregistré'+(META.name?' : '+META.name:''));const b=document.querySelector('[data-act="jourName"]');if(b)b.parentNode.remove();},
  journey(){closeOv();hideHome();mode='journey';exploreIndex=null;newRound();},
@@ -1202,12 +1236,14 @@ let CH=null;
 (function(){const q=new URLSearchParams(location.search),j=q.get('j');if(!j||mode==='challenge')return;const p=j.split('.'),d=+p[0];if(!(d>=1&&d<1e5))return;
  const s=p[1]!=null&&p[1]!==''&&+p[1]>=0&&+p[1]<=5000?Math.round(+p[1]):null;
  JF={d,s,r:u36(p[2]||''),n:String(q.get('n')||'').replace(/[<>&"]/g,'').slice(0,16)};if(JF.r===PID)JF=null;else ev('challenge_open',{game:'jour',ref:JF.r,err:s});})();
-layout();setNav();newRound();requestAnimationFrame(frame);claimRefs();if(mode!=='challenge'){const go=new URLSearchParams(location.search).get('go');if(JF||go==='jour')jourStart();else if(go==='defi'){defiStart();clearTimeout(autoT);}else showHome();}
+const LGQ=(()=>{const q=new URLSearchParams(location.search),c=(q.get('l')||'').toUpperCase();return SHARE_OK&&/^[A-Z0-9]{6}$/.test(c)?{c,n:q.get('ln')||''}:null;})();
+if(LGQ)lgJoin(LGQ.c,LGQ.n);
+layout();setNav();newRound();requestAnimationFrame(frame);claimRefs();if(mode!=='challenge'){const go=new URLSearchParams(location.search).get('go');if(JF||LGQ||go==='jour')jourStart();else if(go==='defi'){defiStart();clearTimeout(autoT);}else showHome();}
 ev('visit',{game:(new URLSearchParams(location.search).get('src')||'').replace(/[^a-z0-9_-]/gi,'').slice(0,24)||null});
 window.__k={META,saveMeta,tone,buzz,ev,SB,sbRpc,PID:()=>PID,toast,showHome,music:id=>{if(MUS){if(id)MUS.play('classic_'+id);else MUS.stop();}}};
 window.__p={labLose(){labFinish({err:Infinity,tol:G.thr,unit:'PX',detail:'TEST'});},labWin(){labFinish({err:0,tol:G.thr,unit:'PX',detail:'TEST'});},get LS(){return LS},tapAfter(ms){startAt=performance.now()-ms;onTap();},get state(){return state},get G(){return G},get J(){return J},get D(){return D},get META(){return META},get MUS(){return MUS},get BG(){return BG},onTap,mechanicError};
 })();
 </script>
-<script src="classiques.js?v=2"></script>
+<script src="classiques.js?v=3"></script>
 </body>
 </html>
