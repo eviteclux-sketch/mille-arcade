@@ -74,6 +74,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .lbl{display:none}
 .sharebtn{pointer-events:auto;margin-top:12px!important;background:var(--primary);color:#000;font-weight:900;font-size:15px;letter-spacing:.8px;border-radius:999px;padding:13px 22px;margin:4px 0 6px;box-shadow:0 0 24px rgba(212,255,0,.35)}
 .again{font-weight:900;font-size:28px;letter-spacing:-.5px;pointer-events:auto;padding:8px 16px}
+/* animated hand on the pre-game screen: shows the gesture (tap, slide or hold) before the first touch */
+.hand{font-size:46px;line-height:1;display:inline-block;margin-bottom:6px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))}
+.hand.tap{animation:hTap 1s ease-in-out infinite}.hand.slide{animation:hSlide 1.6s ease-in-out infinite}.hand.hold{animation:hHold 1.6s ease-in-out infinite}
+.again.go{animation:cta 1.2s ease-in-out infinite}
+@keyframes hTap{0%,100%{transform:translateY(0) scale(1)}45%{transform:translateY(12px) scale(.88)}60%{transform:translateY(12px) scale(.88)}}
+@keyframes hSlide{0%{transform:translate(-40px,8px)}15%{transform:translate(-40px,8px) scale(.9)}75%{transform:translate(40px,0) scale(.9)}100%{transform:translate(40px,0)}}
+@keyframes hHold{0%,100%{transform:translateY(0) scale(1)}25%,70%{transform:translateY(12px) scale(.86)}}
+@keyframes cta{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@media (prefers-reduced-motion:reduce){.hand,.again.go{animation:none}}
 .lbl{position:absolute;top:68%;left:0;right:0;text-align:center;font-weight:900;font-size:11px;letter-spacing:1px}
 .hint{position:absolute;top:78%;left:0;right:0;text-align:center;font-size:10px;font-weight:700;letter-spacing:.5px;color:var(--mfg);white-space:pre-line}
 #nav{position:absolute;left:0;right:0;bottom:0;padding:16px 8px calc(16px + var(--bot));display:flex;justify-content:center;flex-wrap:nowrap;gap:6px;z-index:40}
@@ -1014,7 +1023,7 @@ function render(){
  if(state==='IDLE'){
   const dv=mode==='defi',jv=mode==='jour',rv=dv?defiRival():jv?jourRival():'';
   const stuck=dv&&(META.dfail||0)>=SKIP_AFTER;
-  html=`<div class="vtop"><div class="eyebrow" style="margin-bottom:12px;color:${prim}">${dv?`CASE ${D.k+1} · `:jv?`JEU ${JD.res.length+1}/${JOUR_N} · `:''}${dv&&D.fresh?'🆕 ':''}${R[id].label}${dv&&D.slow?' · 🐢 PLUS LENT':''}</div><div class="title">${h[0]}</div><div class="ex">${h[1]}</div>${dv&&D.fresh?`<div class="ex" style="color:${prim};margin-top:6px">Réussis-le pour le débloquer à l’entraînement</div>`:''}${jv&&rv?`<div class="ex" style="color:#FFD54A;font-weight:800;margin-top:8px">${rv}</div>`:''}</div><div class="vbot">${stuck?`<button class="sharebtn" id="skipcase" style="background:transparent;color:#fff;border:1px solid ${mfg};box-shadow:none;font-size:14px;margin-bottom:14px">⏭ BLOQUÉ ? PASSER CETTE CASE</button>`:rv&&!jv?`<div class="ex" style="color:#FFD54A;font-weight:800;margin-bottom:12px">${rv}</div>`:''}<div class="again" style="color:${prim}">TOUCHE POUR JOUER</div></div>`;
+  html=`<div class="vtop"><div class="eyebrow" style="margin-bottom:12px;color:${prim}">${dv?`CASE ${D.k+1} · `:jv?`JEU ${JD.res.length+1}/${JOUR_N} · `:''}${dv&&D.fresh?'🆕 ':''}${R[id].label}${dv&&D.slow?' · 🐢 PLUS LENT':''}</div><div class="title">${h[0]}</div><div class="ex">${h[1]}</div>${dv&&D.fresh?`<div class="ex" style="color:${prim};margin-top:6px">Réussis-le pour le débloquer à l’entraînement</div>`:''}${jv&&rv?`<div class="ex" style="color:#FFD54A;font-weight:800;margin-top:8px">${rv}</div>`:''}</div><div class="vbot">${stuck?`<button class="sharebtn" id="skipcase" style="background:transparent;color:#fff;border:1px solid ${mfg};box-shadow:none;font-size:14px;margin-bottom:14px">⏭ BLOQUÉ ? PASSER CETTE CASE</button>`:rv&&!jv?`<div class="ex" style="color:#FFD54A;font-weight:800;margin-bottom:12px">${rv}</div>`:''}<div class="hand ${/GLISSE|TRACE/.test(h[0])?'slide':/MAINTIENS/.test(h[0])?'hold':'tap'}" aria-hidden="true">👆</div><div class="again go" style="color:${prim}">TOUCHE POUR JOUER</div></div>`;
  }else if(state==='EARLY'){
   html=`<div></div><div class="vbot" style="padding-bottom:112px"><div class="early">TROP TÔT</div>${mode==='journey'?`<div class="rank" style="color:#fff;margin-top:10px">❤️ <span style="color:var(--red)">−1</span></div>`:`<div class="cta" style="margin-top:12px">TOUCHE POUR RÉESSAYER</div>`}</div>`;
  }else if(res&&mode!=='challenge'){
