@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#070709">
 <link rel="preload" href="classiques.js?v=5" as="script">
 <link rel="icon" type="image/png" href="/jour/icone.png">
-<title>1.000 · 41 jeux d’adresse gratuits et un défi par jour</title>
-<meta name="description" content="Joue à 41 mini-jeux gratuits dans ton navigateur. Relève les cinq défis du jour ou transmets ta meilleure série à un ami, sans installer d’application.">
+<title>1.000 · 42 jeux d’adresse gratuits et un défi par jour</title>
+<meta name="description" content="Joue à 42 mini-jeux gratuits dans ton navigateur. Relève les cinq défis du jour ou transmets ta meilleure série à un ami, sans installer d’application.">
 <meta property="og:image" content="https://jeux.eviteclux.com/og/og-1000.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -17,7 +17,7 @@
 <meta name="twitter:image" content="https://jeux.eviteclux.com/og/og-1000.png">
 <meta property="og:url" content="https://jeux.eviteclux.com/1000/">
 <meta property="og:title" content="1.000 — On te défie. Tu fais mieux ?">
-<meta property="og:description" content="41 jeux, un seul doigt. Gratuit, sans appli. Bats le score de ton pote.">
+<meta property="og:description" content="42 jeux, un seul doigt. Gratuit, sans appli. Bats le score de ton pote.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;900&display=swap" rel="stylesheet">
@@ -269,6 +269,45 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media(hover:hover) and (pointer:fine){.gpLaunch .gpTouch{display:none}.gpLaunch .gpKeys{display:block}}
 @media(max-height:610px){.gpLogo{top:calc(10.3% + var(--top))}.gpLaunch{padding-top:27px;padding-bottom:calc(12px + var(--bot));gap:7px}.gpLaunch button{min-height:45px}}
 @media(max-height:470px){.gpLogo{top:calc(13% + var(--top));font-size:7.8vh}.gpLogo i{display:none}.gpLaunch{padding:10px 12px calc(7px + var(--bot));gap:5px}.gpLaunch button{min-height:39px;font-size:15px}.gpLaunch p{font-size:11px}}
+/* One tap on the surface, including the bottom pad. */
+#app.turn.casual #mech{opacity:1}
+#app.turn #runi,#app.turn #header,#app.turn #chainTop,#app.turn #chainGoal,#app.turn #chainNow,#app.turn.chainEnded #views{display:none}
+#app.turn #chainBar:not([hidden]){display:block;right:auto;left:8px;top:calc(7px + var(--top));background:transparent;padding:0;border:0}
+#app.turn #chainNext,#app.turn #freeexit{font-size:13px;font-weight:800;min-height:40px;line-height:20px;padding:10px 14px;border:0;background:#1a1b22;color:#e4e6ed;border-radius:20px}
+.turnBest{position:absolute;right:17px;top:calc(19px + var(--top));color:#d5ff19;font-size:13px;font-weight:800}
+.turnHead{position:absolute;left:0;right:0;top:calc(63px + var(--top));text-align:center}
+.turnHead h1{font-size:clamp(23px,7vw,32px);font-style:italic;letter-spacing:-.055em;font-weight:900;line-height:1}
+.turnHead h1 b{color:#d5ff19;font-weight:900}
+.turnHead p{font-size:clamp(13px,3.9vw,16px);color:#edeef9;line-height:1.28;margin:10px auto 0;font-weight:640}
+.turnHead em{font-style:normal;color:#d5ff19;font-weight:900}
+.turnHead span{display:inline-block;width:12px;height:12px;background:#65e8fa;border:2px solid white;border-radius:50%;vertical-align:-1px}
+.turnFoot{position:absolute;left:0;right:0;bottom:calc(24px + var(--bot));display:flex;justify-content:center}
+.turnFoot button,.turnFoot .pad{display:flex;justify-content:center;align-items:center;width:min(87%,335px);min-height:56px;border-radius:17px;font-size:18px;font-weight:900;background:#d5ff19;color:#0c1323}
+.turnFoot button{pointer-events:auto}
+.turnFoot button:active{transform:scale(.97)}
+.turnFoot .pad{border:2px solid #495039;background:#161c18;color:#e1ff72}
+.turnFoot button:focus-visible{outline:3px solid white;outline-offset:3px}
+#app.turn #chainCard{background:linear-gradient(#0b0c14b8,#090a10f7 50%,#090a10)}
+#app.turn #chainBox h2{color:#fff;font-size:clamp(24px,6.6vw,32px);margin:10px 0}
+#app.turn #chainBox .chainValue{font-size:clamp(29px,8.35vw,40px)}
+#app.turn #chainBox .chainNote{border:0;padding:0;margin:6px auto 14px}
+#app.turn #chainBox .chainPrimary{margin-top:0;font-size:18px}
+#app.turn #chainBox .chainPts{margin:8px 0 6px}
+#app.turn #chainBox .turnErr{font-size:17px;font-weight:850;color:#ffaf87;margin:9px auto}
+#app.turn #chainBox .chainName{color:#c1c5db}
+#app.turn #chainBox .meter{height:6px;border-radius:3px;background:#2c2d3e;max-width:230px;margin:17px auto 18px;position:relative}
+#app.turn #chainBox .meter::before{content:'';position:absolute;inset:0 31%;background:#c9ef24;border-radius:3px}
+#app.turn #chainBox .meter i{position:absolute;width:12px;height:12px;top:-3px;background:#ff704e;border:2px solid white;border-radius:50%;transform:translateX(-50%)}
+#home .summary .prefline{margin:8px 0 2px;color:#dcff4e;font-size:13px;font-weight:800}
+#home .catalog .readme{margin:9px auto 16px;font-size:13px;color:#b8bacb}
+@media(max-height:620px){
+ .turnHead{top:calc(50px + var(--top))}.turnHead h1{font-size:22px}.turnHead p{margin-top:7px;font-size:13px}
+ .turnFoot{bottom:calc(15px + var(--bot))}.turnFoot button,.turnFoot .pad{min-height:45px;font-size:16px}
+}
+@media(max-height:464px){
+ .turnHead{top:40px}.turnHead h1{display:none}.turnHead p{font-size:12px;margin:3px 0 0}
+ .turnFoot{bottom:6px}.turnFoot button,.turnFoot .pad{min-height:39px}
+}
 </style>
 </head>
 <body>
@@ -299,6 +338,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 </div>
 <script src="../ambiance.js?v=1"></script>
 <script src="grandprix.js?v=1"></script>
+<script src="virage.js?v=1"></script>
 <script>
 (function(){
 'use strict';
@@ -312,9 +352,10 @@ const GAME_IDS=["tangent_shot","bridge","wire","flipper","brake","ghost_fit","ca
 // old index -> index of the same game, or of the next game still in the journey
 const mapIdx=(old,i)=>{for(let k=i;k<old.length;k++){const n=GAME_IDS.indexOf(old[k]);if(n>=0)return[n,k===i];}return[0,false];};
 const LAB_IDS=new Set(["snake","tetris","brake","split","drop","gravity","ribbon","wire","memory","sort","deflect","echo","bridge","flipper","chain","tether","catcher","landing","prism","curve","balance"]);
-const hasGP=typeof window.Riviera==='function';
-for(const id of ['pulse','hachette','circuit','grandprix'])LAB_IDS.add(id);
+const hasGP=typeof window.Riviera==='function',hasTurn=typeof window.Virage==='function';
+for(const id of ['pulse','hachette','circuit','grandprix','virage'])LAB_IDS.add(id);
 const R={
+ virage:{label:"VIRAGE PARFAIT",unit:"ms",strict:235,min:80,lvl:0},
  grandprix:{label:"GRAND PRIX",unit:"m",strict:1,min:1,lvl:0},
  hachette:{label:"HACHETTE",unit:"pts",strict:100,min:100,lvl:0},
  pulse:{label:"PULSE MATCH",unit:"ms",strict:165,min:94,lvl:20},
@@ -353,6 +394,7 @@ const R={
  blind_zero:{label:"BLIND ZERO",unit:"ms",strict:150,min:60,assist:10,tighten:6,lvl:5,maxAssist:65,range:1250,instruction:"TAP AS CLOSE TO 0.00 AS POSSIBLE"}
 };
 const HELP={
+ virage:["TAPE QUAND LE CASQUE EST DANS LE VERT.","Un geste par virage. Vise le centre pour faire 1 000."],
  grandprix:["CHOISIS TA VOIE","Touche ou glisse pour doubler."],
  hachette:['TOUCHE DU CÔTÉ SANS BRANCHE.','Regarde le rondin du bas. Une fois l’objectif atteint, les indices disparaissent. Au clavier, utilise ← et →.'],
  pulse:['MAINTIENS DANS LA ZONE TURQUOISE.','Appuie à l’entrée du curseur et relâche à la sortie. Tu peux aussi garder la barre espace enfoncée.'],
@@ -482,7 +524,7 @@ const MUS=window.AMB?AMB.player(()=>AC,{on:()=>META.sound,vol:.2}):null;
 const BG={cv:null,th:null};
 function bgTheme(id,sp){if(window.AMB)BG.th=AMB.bg.theme(id,sp);}
 function bgLoop(now){const c=BG.cv||(BG.cv=document.getElementById('bg3d'));
- if(c&&window.AMB&&!document.hidden&&!app.classList.contains('gp')&&!(window.__cl&&window.__cl.S)){const w=c.clientWidth,h=c.clientHeight,d=Math.min(1.5,devicePixelRatio||1);
+ if(c&&window.AMB&&!document.hidden&&!app.classList.contains('gp')&&!app.classList.contains('turn')&&!(window.__cl&&window.__cl.S)){const w=c.clientWidth,h=c.clientHeight,d=Math.min(1.5,devicePixelRatio||1);
   if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d);}
   const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);AMB.bg.draw(x,w,h,now,BG.th);}
  requestAnimationFrame(bgLoop);}
@@ -505,6 +547,7 @@ const pingpong=(t,len)=>{const m=t%(2*len);return m<len?m:2*len-m;};
 // Free-play games. None changes the ranked course or the daily draw.
 function rounded(ctx,x,y,w,h,r){if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h);}
 const freeGames=[
+ ...(hasTurn?[window.Virage({random:playRandom,hit:turnHit})]:[]),
  ...(hasGP?[window.Riviera({random:playRandom,progress:raceProgress,pass:()=>{tone(720,.075,'sine',.065);buzz(9);}})]:[]),
  {id:'hachette',free:true,maxT:25000,
   init(L,sp,g){
@@ -1068,34 +1111,40 @@ let state='IDLE',resAt=0,startAt=0,elapsed=0,lastRating=null,combo=0,prepT=null,
 const app=$('app'),mech=$('mech'),views=$('views');
 
 // The menu is independent of the ranked arrays and indices used by existing saves.
-const PICKS=[hasGP?'grandprix':'pulse','hachette','snake','circuit'];
+const PICKS=[hasTurn?'virage':'pulse','hachette','snake','circuit'];
 const REVIVED=['gap','match','needle'];
-const ADDITIONS=[...(hasGP?['grandprix']:[]),'hachette','circuit','pulse'];
+const ADDITIONS=[...(hasTurn?['virage']:[]),'hachette','circuit','pulse',...(hasGP?['grandprix']:[])];
 const FREE_IDS=[...ADDITIONS,...REVIVED,...DEFI_ORDER];
 const categories=[
  ['Réflexes','#ffad73','✦',['hachette','snake','sort','flipper','catcher','tetris','chain','gravity','landing','knife']],
  ['Logique & mémoire','#c3acff','◈',['circuit','memory','deflect','ghost_fit','prism','blind_zero']],
  ['Rythme','#76deff','∿',['pulse','time','echo','ripple_lock','balance','circle','needle']],
- ['Trajectoire','#d4ff66','◒',['grandprix','curve','wire','tangent_shot','tether','bridge','brake','lead_drop','stick','helix']],
+ ['Trajectoire','#d4ff66','◒',['virage','grandprix','curve','wire','tangent_shot','tether','bridge','brake','lead_drop','stick','helix']],
  ['Précision','#ff9fbf','◎',['gap','match','split','ribbon','stop','drop','color','stack']]
 ];
 const category=id=>categories.find(row=>row[3].includes(id))||categories[4];
 const catalogueIds=()=>[...FREE_IDS,...(window.__cl?.ORDER||[])];
 const titleOf=id=>R[id]?.label||window.__cl?.GAMES[id]?.name||'';
-const gesture=id=>({grandprix:'Double tes rivaux',hachette:'Choisis ton côté',snake:'Évite les murs',circuit:'Relie les bornes',pulse:'Tiens le rythme',knife:'Retrouve le disque',needle:'Vise la fente',gap:'Coupe au centre',match:'Aligne les couleurs'})[id]||category(id)[0];
-const prefKey='@1000_selection_v1';
+const gesture=id=>({virage:'Tape dans le vert',grandprix:'Double tes rivaux',hachette:'Choisis ton côté',snake:'Évite les murs',circuit:'Relie les bornes',pulse:'Tiens le rythme',knife:'Retrouve le disque',needle:'Vise la fente',gap:'Coupe au centre',match:'Aligne les couleurs'})[id]||category(id)[0];
+const prefKey=qaVisit?'@1000_selection_qa_v1':'@1000_selection_v1';
 let freeID='',tab='Tous',homeScroll=0,tracker=null,activeRound=null,classicFree=false,classicLast=null;
 const today=()=>Math.floor(Date.now()/86400000);
 function freshPrefs(){return {by:{},shelf:PICKS.slice(),switched:today()};}
 let prefs=ls.get(prefKey,null);
 if(!prefs||!prefs.by||!Array.isArray(prefs.shelf)||prefs.shelf.length!==4||new Set(prefs.shelf).size!==4||prefs.shelf.some(id=>!FREE_IDS.includes(id)))prefs=freshPrefs();
 function info(id){return prefs.by[id]??={};}
+// Only migrate the old suggested card. Its game, links and records stay available.
+if(hasTurn&&prefs.shelf.includes('grandprix')&&!prefs.shelf.includes('virage')&&!info('grandprix').star){
+ prefs.shelf[prefs.shelf.indexOf('grandprix')]='virage';
+ persistPrefs();
+}
 // A relay and a solo race can be open at the same time. A stale tab must
 // never replace a longer race with its own shorter result.
 function persistPrefs(reset=false){
- const saved=!reset&&ls.get(prefKey,null)?.by?.grandprix;
- if(saved){
-  const own=prefs.by.grandprix??=saved;
+ const prev=!reset&&ls.get(prefKey,null)?.by;
+ for(const id of ['grandprix','virage']){
+  const saved=prev?.[id];if(!saved)continue;
+  const own=prefs.by[id]??=saved;
   for(const field of ['chain','chainPts','best']){
    if(Number.isFinite(saved[field])&&saved[field]>(own[field]||0))own[field]=saved[field];
   }
@@ -1129,25 +1178,25 @@ function watchCards(){
 // Only rotate a single featured slot. Never demote a favourite or a game the player is still practising.
 function rotate(){
  const day=today();if(day<=prefs.switched)return;
- const affinity=v=>((v.comebacks||0)*2+(v.again||0)+(v.selectedDays||0))/Math.max(1,v.daysShown||0);
- const weak=prefs.shelf.filter(id=>{const v=info(id);return !v.star&&v.ignored>=3&&!(v.fails>(v.wins||0)&&v.lastPass===false&&day-v.last<7);})
+ const weak=prefs.shelf.filter(id=>{const v=info(id);return !v.star&&v.ignored>=3&&!((v.fails||0)>(v.wins||0)&&v.lastPass===false&&day-v.last<7);})
   .sort((a,b)=>affinity(info(a))-affinity(info(b))||(info(b).ignored||0)-(info(a).ignored||0));
  if(!weak.length)return;
  const old=weak[0],slot=prefs.shelf.indexOf(old);
- const rest=FREE_IDS.filter(id=>!prefs.shelf.includes(id)&&day-(info(id).removed||0)>=7);
- const rank=id=>{const v=info(id);return (v.star?100:0)+Math.min(3,affinity(v))+(category(old)[0]!==category(id)[0]?2:0)-(v.daysShown||0);};
+ const rest=FREE_IDS.filter(id=>(id!=='grandprix'||info(id).star||affinity(info(id))>0)&&!prefs.shelf.includes(id)&&day-(info(id).removed||0)>=7);
+ const rank=id=>{const v=info(id);return (v.star?100:0)+Math.min(3,affinity(v))+(category(old)[0]!==category(id)[0] ? .12 : 0)-Math.min(.3,(v.daysShown||0)*.02);};
  rest.sort((a,b)=>rank(b)-rank(a));
  if(rest.length){prefs.shelf[slot]=rest[0];info(old).removed=day;info(old).ignored=0;info(rest[0]).ignored=0;prefs.switched=day;persistPrefs();}
 }
 function selected(id,source){
+ if(source==='link'){plus(id,'opens');persistPrefs();optionalEvent('open_link',id);return;}
  const v=plus(id,'choices'),d=today();
- if(v.picked!==d){plus(id,'selectedDays');if(v.last!==undefined&&v.last<d){plus(id,'comebacks');optionalEvent('return',id,1,v.lastPass,Math.min(365,d-v.last));}}
+ if(v.picked!==d)plus(id,'selectedDays');
  v.picked=d;v.ignored=0;persistPrefs();
- optionalEvent('choice',id,1,undefined,source==='featured'?prefs.shelf.indexOf(id)+1:source==='link'?-1:0);
+ optionalEvent('choice',id,1,undefined,source==='featured'?prefs.shelf.indexOf(id)+1:0);
 }
 function openAttempt(id,tier,source){
  if(activeRound)leaveAttempt();
- activeRound={id,tier,source};
+ activeRound={id,tier,source};startMeasure(id,source);
  plus(id,'starts');persistPrefs();
  optionalEvent(source,id,tier);
 }
@@ -1165,11 +1214,13 @@ function finishAttempt(id,passed,score,classic=false){
  else optionalEvent('pr_end',id,tier,passed);
 }
 function replay(id,passed,tier,classic=false){
+ measureReplay(id);
  const k=classic?'repeat':passed?'again':'retry';plus(id,k);persistPrefs();optionalEvent(mode==='explore'&&!classic?'pr_'+k:k,id,tier,passed);
 }
 function art(id){
  const line='<svg viewBox="0 0 110 86" aria-hidden="true" fill="none" stroke="#101323" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">';
  const motifs={
+  virage:'<g stroke="none"><rect x="12" y="12" width="86" height="62" rx="31" fill="#222537"/><rect x="32" y="32" width="46" height="22" rx="11" fill="#d4ff66"/><rect x="67" y="12" width="12" height="20" fill="#d4ff00"/><path d="M75 5l-4 5-4-5zM75 39l-4-5-4 5z" fill="#131723"/><path d="M34 22H72M71 64H35" stroke="#fff" stroke-dasharray="3 6" stroke-width="1.5"/><g transform="translate(24,44) rotate(9)"><rect x="-14" y="-13" width="28" height="26" fill="#0c0e18" rx="3"/><rect x="-8" y="-17" width="16" height="33" rx="4" fill="#ff503c"/><rect x="-12" y="12" width="24" height="5" rx="2" fill="#ff684e"/><circle r="7" stroke-width="2" stroke="#fff" fill="#6efbff"/><path d="M-5-2h10" stroke="#13223d" stroke-width="4"/></g></g>',
   grandprix:'<g stroke="none"><path fill="#f3be80" d="M22 84 54 2h13l39 82z"/><path fill="#38415b" d="M7 86 53 0h8l47 86z"/><path stroke="#fff1df" stroke-dasharray="6 9" d="m27 86 29-78 24 78"/><g fill="#14152a"><rect x="30" y="34" width="12" height="19" rx="3"/><rect x="68" y="34" width="12" height="19" rx="3"/><rect x="24" y="59" width="16" height="23" rx="3"/><rect x="70" y="59" width="16" height="23" rx="3"/><path d="M38 40h34v32H38z"/></g><path fill="#d4ff00" d="m52 26 6 0 7 19 9 9-9 24H45l-9-24 10-9z"/><circle fill="#101426" cx="55" cy="45" r="7"/><path fill="#14152a" d="M32 58h46v12H32z"/><path fill="#f2ffd0" d="M43 61h24v4H43z"/><path fill="#ff4359" d="M52 72h6v4h-6z"/></g>',
   hachette:'<circle cx="74" cy="33" r="28" fill="#ffea9d" stroke="none"/><path d="M66 17v57M66 30l-18-8M66 48l18-6" stroke="#5c302d" stroke-width="13"/><path d="M64 12v60" stroke="#ca6640" stroke-width="7"/><path d="M20 70l22-33" stroke-width="9"/><path d="M20 70l22-33" stroke="#fff1d2" stroke-width="3"/><path d="M27 27l28 15-11 13-22-17z" fill="#eafffc"/><path d="M85 62l7-7m-5 15 10-1"/>',
   snake:'<path d="M18 61h26V30h40v19" stroke-width="18"/><path d="M18 61h26V30h40v19" stroke="#466334" stroke-width="10" stroke-dasharray="2 12"/><rect x="71" y="40" width="26" height="22" rx="8" fill="#fcffed"/><path d="M78 53h1m10 0h1"/><circle cx="20" cy="22" r="9" stroke-width="3" fill="#ff5669"/><path d="M20 14l4-6"/>',
@@ -1198,19 +1249,75 @@ function drawCollection(keep=false){
  ${rows?'<ul class="entries">'+rows+'</ul>':active===0?'<p>Touche le cœur d’un jeu pour le retrouver ici.</p>':''}</section>`;
  hd.hidden=false;hd.scrollTop=keep?homeScroll:0;watchCards();
 }
-function showStats(){
- stopWatching();const hd=$('home'),ids=catalogueIds().filter(id=>info(id).starts).sort((a,b)=>(info(b).choices||0)-(info(a).choices||0));
- const sum=k=>ids.reduce((n,id)=>n+(info(id)[k]||0),0);
+// A catalog selection only counts once it is played. Separately observe
+// successes, retries and later visits, excluding inbound challenges and practice.
+let freeOrigin='',eligibleReplay=null;
+function measures(id){
+ const v=info(id);
+ return v.freePlay??={starts:0,days:0,returns:0,won:0,lost:0,again:0,retry:0,classic:0,repeat:0};
+}
+function fromMenu(){
+ return !qaVisit&&(freeOrigin==='list'||freeOrigin==='featured');
+}
+function startMeasure(id,source){
+ eligibleReplay=null;
+ if(source==='practice'||!fromMenu())return;
+ const m=measures(id),d=today();
+ m.starts++;
+ if(m.day===undefined||d>m.day){
+  if(m.day!==undefined){m.returns++;optionalEvent('menu_return',id);}
+  m.day=d;m.days++;
+ }
+}
+function completeMeasure(id,passed,classic=false){
+ if(!fromMenu()||(!classic&&mode!=='libre'))return;
+ const m=measures(id),kind=classic?'classic':passed?'won':'lost';
+ m[kind]++;
+ eligibleReplay={id,key:classic?'repeat':passed?'again':'retry'};
+ optionalEvent('menu_'+kind,id);
+ persistPrefs();
+}
+function measureReplay(id){
+ if(!fromMenu()||eligibleReplay?.id!==id)return;
+ const key=eligibleReplay.key;
+ measures(id)[key]++;
+ optionalEvent('menu_'+key,id);
+ eligibleReplay=null;
+}
+// Relative preference on this device only. Discount tiny samples and keep
+// unsuccessful retries out of the ranking, even when they are very numerous.
+function affinity(v){
+ const m=v.freePlay;
+ if(!m)return 0;
+ const replay=(m.again+m.repeat)/(m.won+m.classic+3);
+ return Math.min(3,m.returns)*.65+replay;
+}
+function statsView(){
+ stopWatching();
+ const hd=$('home'),ids=catalogueIds().filter(id=>info(id).starts||info(id).chain)
+  .sort((a,b)=>affinity(info(b))-affinity(info(a))||titleOf(a).localeCompare(titleOf(b),'fr'));
+ const sum=k=>ids.reduce((n,id)=>n+(info(id).freePlay?.[k]||0),0);
+ const rate=(n,d)=>d?n+' sur '+d:'—';
  hd.innerHTML=`<section class="catalog"><div class="cathead"><button data-h="collection">Les jeux</button><button data-h="main">Accueil</button></div>
- <h2>Mes parties</h2><p>Jeu libre et entraînement sur cet appareil. Les relances automatiques ne comptent pas comme des choix.</p>
- <div class="numbers"><p><b>${sum('done')}</b>Terminées</p><p><b>${sum('again')}</b>Relances après succès</p><p><b>${sum('retry')}</b>Relances après échec</p></div>
- ${ids.map(id=>{const v=info(id);return `<div class="summary"><b>${titleOf(id)}${v.star?' ♥':''}</b>${v.chain?'<p>Meilleure série · '+serieWord(id,v.chain)+'</p>':''}<p>Choix libres · ${v.choices||0} &nbsp; Retours un autre jour · ${v.comebacks||0}</p><p>${v.endless?'Relances · '+(v.repeat||0):'Réussites · '+(v.wins||0)+' / '+(v.done||0)+'<br>Rejoué après succès · '+(v.again||0)+' &nbsp; Après échec · '+(v.retry||0)}</p><p>Parties interrompues · ${v.left||0}</p></div>`}).join('')||'<p>Joue une première partie pour voir tes résultats.</p>'}
- <p style="margin:12px 0">Les favoris et la sélection dépendent de tes choix sur cet appareil. Tes scores du Défi restent séparés.</p><button class="clear" data-h="reset">Effacer ces statistiques et favoris</button></section>`;
+ <h2>Mes parties</h2><p>Sur cet appareil · depuis la mise à jour</p>
+ <p class="readme">Ces compteurs suivent les parties lancées depuis le catalogue. Entraînement, Défi et liens reçus sont exclus. Tes records précédents restent disponibles.</p>
+ <div class="numbers"><p><b>${sum('starts')}</b>Départs</p><p><b>${sum('again')}</b>Relances après succès</p><p><b>${sum('retry')}</b>Relances après échec</p></div>
+ ${ids.map(id=>{
+  const v=info(id),m=v.freePlay,record=v.chain?'<p>Record · '+serieWord(id,v.chain)+'</p>':'';
+  const lines=m?.starts?`<p class="prefline">${m.starts} départ${m.starts>1?'s':''} · ${m.returns} jour${m.returns>1?'s':''} de retour</p>`+
+   (m.classic||window.__cl?.ORDER.includes(id)?'<p>Relances volontaires · '+rate(m.repeat,m.classic)+'</p>':
+    '<p>Rejoué après succès · '+rate(m.again,m.won)+'<br>Retenté après échec · '+rate(m.retry,m.lost)+'</p>'):'<p>Aucune partie lancée depuis le catalogue.</p>';
+  return `<div class="summary"><b>${titleOf(id)}${v.star?' ♥':''}</b>${record}${lines}${v.done?'<p>Historique · '+v.done+' partie'+(v.done>1?'s':'')+', entraînement et liens inclus</p>':''}</div>`;
+ }).join('')||'<p>Choisis un jeu pour voir tes premiers résultats.</p>'}
+ <p class="readme">Un succès correspond à un objectif atteint, même si tu perds ensuite. Un tiret signifie qu’il manque des résultats. Les relances après échec ne font pas monter le jeu dans ta sélection.</p>
+ <button class="clear" data-h="reset">Effacer ces statistiques et favoris</button></section>`;
  hd.hidden=false;hd.scrollTop=0;
 }
+function showStats(){statsView();}
 function playFree(id,source='list'){
  if(!['relay','local'].includes(source))invite=null;
  if(!catalogueIds().includes(id))return;
+ freeOrigin=source;eligibleReplay=null;
  homeScroll=$('home').scrollTop;stopWatching();hideHome();closeOv();if(!['local','relay'].includes(source))selected(id,source);
  if(window.__cl?.ORDER.includes(id)){classicFree=true;classicLast=null;window.__cl.open(id,true);return;}
  mode='libre';freeID=id;trainStart();newRound();
@@ -1236,7 +1343,7 @@ function classicBegan(id){
  if(classicLast!==null)replay(id,undefined,1,true);
  classicLast=null;openAttempt(id,1,'endless');
 }
-function classicEnded(id,score){if(classicFree){classicLast=score;finishAttempt(id,undefined,score,true);}}
+function classicEnded(id,score){if(classicFree){classicLast=score;finishAttempt(id,undefined,score,true);completeMeasure(id,undefined,true);}}
 function classicExit(){if(classicFree){classicFree=false;collectionBack();}else showHome('train');}
 
 
@@ -1342,8 +1449,8 @@ function dailyCfg(){const k=todayKey();let h=0;for(const ch of k)h=(h*31+ch.char
 // Series commit the objective once. More play affects only this series and the local record.
 let series=null,invite=null,rollState=0;
 const playUrl='https://jeux.eviteclux.com/1000/';
-const continuous=new Set(['grandprix','hachette','snake','sort','tetris']);
-const serieWord=(id,n)=>id==='grandprix'?n.toLocaleString('fr-FR')+' m':n+' '+({hachette:'rondin',snake:'pomme',sort:'objet',tetris:'pièce',circuit:'grille'}[id]||(Object.hasOwn(CL_CASE,id)?'point':'réussite'))+(n>1?'s':'');
+const continuous=new Set(['virage','grandprix','hachette','snake','sort','tetris']);
+const serieWord=(id,n)=>id==='grandprix'?n.toLocaleString('fr-FR')+' m':n+' '+({virage:'virage',hachette:'rondin',snake:'pomme',sort:'objet',tetris:'pièce',circuit:'grille'}[id]||(Object.hasOwn(CL_CASE,id)?'point':'réussite'))+(n>1?'s':'');
 const tierFor=v=>v<1.3?1:v<1.7?2:3;
 
 function playRandom(){
@@ -1428,6 +1535,41 @@ function saveSeries(s){
 // A continuous board stays alive after the target, with no reset of position or input.
 // Grand Prix scores metres, so update the HUD at screen speed and persist only
 // completed passes or milestones. A new best is always saved on exit.
+function turnHit(board){
+ const s=series;
+ if(!s||s.id!=='virage'||s.done)return;
+ const hit=board.last;
+ s.count=board.count;s.points=board.sum;s.perfects=board.perfects;
+ s.pace=seriesSpeed(1,board.level-1);
+ if(s.count===3)bankObjective(s,hit.points,Math.abs(hit.delta));
+ if(hit.perfect)SND.perfect();else SND.success();
+ buzz(hit.perfect?26:10);
+ saveSeries(s);
+ if(s.safe)showSeries();
+ const status=$('turnStatus');
+ if(status)status.textContent=turnBest(s);
+}
+function turnBest(s){
+ if(s.duel?.mark)return s.count>s.duel.mark?'Défi remporté !':'À battre · '+serieWord('virage',s.duel.mark);
+ if(s.count===3)return '✓ Objectif atteint';
+ if(s.count>s.record&&s.count>3)return 'Record · '+serieWord('virage',s.count);
+ return s.record?'Record · '+serieWord('virage',s.record):s.count?'Objectif · 3 virages':'1.000';
+}
+function turnView(){
+ const s=series,ready=state==='IDLE';
+ return `<div class="turnBest" id="turnStatus" role="status">${turnBest(s)}</div>
+  <div class="turnHead"><h1>VIRAGE <b>PARFAIT</b></h1>
+   <p>Tape quand le casque <span aria-hidden="true"></span> est dans le <em>vert</em>.</p></div>
+  <div class="turnFoot">${ready?'<button id="turnGo">'+(s.duel?'Relever le défi':'Jouer')+'</button>':'<div class="pad">Déraper</div>'}</div>`;
+}
+function turnMeter(detail,s){
+ if(s.id!=='virage'||!detail)return '';
+ if(!detail.startsWith('Trop '))return '';
+ const delta=LS.t-LS.due;
+ const x=Math.max(2,Math.min(98,50+19*delta/LS.tol));
+ return '<div class="meter" aria-hidden="true"><i style="left:'+x+'%"></i></div>';
+}
+
 function raceProgress(board){
  const s=series;
  if(!s||s.id!=='grandprix'||s.done)return;
@@ -1493,6 +1635,7 @@ function endSeries(why,detail=''){
  if(why==='miss'){SND.error();buzz(40);}
  if(s.count)saveSeries(s);
  if(!s.safe&&mode==='libre'&&activeRound)finishAttempt(s.id,false,0);
+ if(why!=='pause')completeMeasure(s.id,s.safe);
  optionalEvent(why==='miss'?'series_end':'series_stop',s.id,s.first,s.safe,s.count);
  if(s.duel)relayEvent(why==='pause'?'pause':'end',s,s.count>s.duel.mark);
  if(mode==='explore')X.speed=trainingRetry(s.pace);
@@ -1500,6 +1643,7 @@ function endSeries(why,detail=''){
  showSeries();app.classList.remove('playing','perfect');app.classList.add('chainEnded');
  const title=s.id==='grandprix'?'GRAND PRIX · RIVIERA':titleOf(s.id),ranked=mode==='defi'||mode==='jour';
  const line=s.duel?(s.count>s.duel.mark?'Défi remporté !':s.count===s.duel.mark?'Égalité !':'À battre · '+serieWord(s.id,s.duel.mark)):
+  s.id==='virage'?(s.count>s.record&&s.count>=info(s.id).chain&&s.count>=3?'Nouveau record !':s.count>=3?'Objectif atteint !':s.count===2?'Encore un virage !':'Vise le vert') :
   s.count>s.record&&(s.id!=='grandprix'||s.count>=info(s.id).chain)?'Nouveau record !':s.safe?'Objectif atteint':'Fin de série';
  const whyText=why==='miss'?esc(detail):why==='pause'?'Partie interrompue':'Série terminée';
  const path=s.legacy?(s.firstScore>CH.s?'Duel remporté':'Duel')+' · '+s.firstScore+' / 1 000 · adversaire '+CH.s:mode==='defi'?'✓ Case '+s.slot+' validée · +'+s.pathGain.toLocaleString('fr-FR')+' pts au Défi · aucune vie perdue':
@@ -1507,8 +1651,8 @@ function endSeries(why,detail=''){
  const next=mode==='defi'?'Case '+(D.k+1)+' →':mode==='jour'?(JD.res.length===JOUR_N?'Résultats du jour →':'Jeu suivant →'):s.duel?'Retenter le défi':s.safe?'Rejouer':'Réessayer';
  $('chainBox').innerHTML=`<div class="chainName">${title}</div><h2>${line}</h2>
   <div class="chainValue">${serieWord(s.id,s.count)}</div>
-  <b class="chainPts">${s.id==='grandprix'?(s.passes||0)+' dépassement'+(s.passes>1?'s':'')+' · '+Math.round(LS.speed)+' km/h':s.points.toLocaleString('fr-FR')+' pts de série'}</b>
-  <p>${whyText}</p><p class="chainNote">${path}</p>
+  <b class="chainPts">${s.id==='virage'?s.points.toLocaleString('fr-FR')+' pts'+(s.perfects?' · '+s.perfects+' parfait'+(s.perfects>1?'s':''):''):s.id==='grandprix'?(s.passes||0)+' dépassement'+(s.passes>1?'s':'')+' · '+Math.round(LS.speed)+' km/h':s.points.toLocaleString('fr-FR')+' pts de série'}</b>
+  <p class="turnErr">${whyText}</p>${turnMeter(detail,s)}<p class="chainNote">${path}</p>
   <button id="freeagain" class="chainPrimary">${next}</button>
   ${s.legacy&&s.firstScore>CH.s?'<button id="rematch" class="relaySend">Proposer une revanche ↗</button>':''}
   <button id="relaySend" class="relaySend">${s.count?'Défier un ami':'Inviter un ami'} <span>↗</span></button>
@@ -1517,7 +1661,7 @@ function endSeries(why,detail=''){
   <div class="chainPair subtle"><button id="chainHome">${ranked?'Accueil':'Les '+catalogueIds().length+' jeux'}</button><button id="freestar">${info(s.id).star?'♥ Favori':'♡ Ajouter aux favoris'}</button></div>`;
  $('chainCard').hidden=false;$('chainCard').scrollTop=0;
  $('freeagain').addEventListener('click',()=>{
-  if(series!==s||performance.now()-resAt<320)return;
+  if(series!==s||s.id!=='virage'&&performance.now()-resAt<320)return;
   if(ranked){advancePath();return;}
   if(!s.legacy)replay(s.id,s.safe,s.first);newRound();begin();
  });
@@ -1567,6 +1711,7 @@ function relayEvent(kind,s,ok){
 }
 function relayMessage(s){
  const mark=nextRelay(s).mark,name=titleOf(s.id);
+ if(s.id==='virage')return 'Virage parfait · '+(mark?serieWord('virage',mark)+' à battre. Tu fais mieux sur la même piste ?':'Trois virages sans rater. Tu essaies ?');
  if(s.id==='grandprix')return 'Grand Prix Riviera · '+(mark?serieWord(s.id,mark)+' à battre. Même circuit, mêmes rivaux. Tu me dépasses ?':'Qui ira le plus loin sans accrochage ?');
  if(!mark)return name+' · Qui tiendra le plus longtemps ?';
  const lead=s.count===mark?'J’ai fait ':'Le record à battre est de ';
@@ -1661,7 +1806,7 @@ function begin(continuing=false){ // end screens and explicit paths own the next
   if(series&&continuous.has(G.id))return;
   if(G.lab){runT=setTimeout(()=>{if(state==='RUNNING')labFinish({err:Infinity,tol:G.thr,unit:R[G.id].unit.toUpperCase(),detail:'TEMPS ÉCOULÉ'});},LABM[G.id].maxT||12000);return;}
   runT=setTimeout(()=>{if(state!=='RUNNING')return;elapsed=G.targetMs*2;lastRating='MISS';combo=0;misses++;finish(false);},G.targetMs*2+(G.id==='lead_drop'?LD_DELAY:0));
- },continuing?420:G.id==='hachette'?0:G.id==='snake'?100:G.lab&&LABM[G.id].free?250:series?550:450+Math.random()*450);
+ },continuing?420:G.id==='hachette'?0:G.id==='virage'?60:G.id==='snake'?100:G.lab&&LABM[G.id].free?250:series?550:450+Math.random()*450);
 }
 function finish(fromTap){
  const err=curErr();
@@ -1843,6 +1988,7 @@ function drawMech(now){
 
 // ---------- views ----------
 function render(){
+ app.classList.toggle('turn',G.id==='virage');
  app.classList.toggle('casual',mode==='libre');app.classList.toggle('ready',state==='IDLE');$('freeexit').hidden=mode!=='libre';showSeries();
  app.classList.toggle('playing',state==='PREPARING'||state==='RUNNING');
  const id=G.id,res=state==='RESULT';
@@ -1871,8 +2017,13 @@ function render(){
   const won=G.score>CH.s;
   html=`<div class="vtop"><div class="rank" style="color:${passed?prim:red};font-size:30px">${passed?(perfect?'PARFAIT !':'RÉUSSI !'):'RATÉ'}</div><div class="big" style="color:${fg};font-size:60px">${G.score||0}</div><div class="diff" style="color:${mfg}">sur 1000</div><div class="rank" style="color:${won?prim:fg};font-size:16px;margin-top:14px">${won?`TU AS BATTU ${(CH.n||'TON POTE').toUpperCase()} !`:`${(CH.n||'TON POTE').toUpperCase()} MÈNE : ${CH.s}`}</div>${won?`<button class="sharebtn" id="sharebtn">ENVOIE-LUI LA REVANCHE 📲</button>`:''}</div><div class="vbot"><div class="again" style="color:${prim}">TOUCHE POUR REJOUER</div><button class="sharebtn" id="playmain" style="background:transparent;color:${fg};border:1px solid ${mfg};box-shadow:none;font-size:13px">▶ LE JEU COMPLET : ${catalogueIds().length} JEUX</button></div>`;
  }else{html='';}
+ if(id==='virage')html=turnView();
  if(id==='grandprix')html=raceView();
  views.innerHTML=html;
+ if(id==='virage'){
+  $('turnGo')?.addEventListener('click',()=>{if(state==='IDLE')begin();});
+  return;
+ }
  if(id==='grandprix'){
   $('gpGo')?.addEventListener('click',()=>{if(state==='IDLE')begin();});
   return;
@@ -1929,8 +2080,9 @@ const ACT={
  settings(){overlay(`<div class="eyebrow">SETTINGS</div><button class="row" style="width:100%" data-act="snd"><span>Son</span><b>${META.sound?'ON':'OFF'}</b></button><button class="row" style="width:100%" data-act="hap"><span>Vibrations</span><b>${META.haptics?'ON':'OFF'}</b></button><button class="row" style="width:100%" data-act="reset"><span>Recommencer le parcours</span><b>↺</b></button><button class="btnp" data-close>FERMER</button>`);}
 };
 const TOPLINK='color:#fff;border:1px solid var(--muted);border-radius:999px;padding:11px 12px;font-weight:900;font-size:12px;letter-spacing:1px;white-space:nowrap;text-decoration:none;flex:1;max-width:200px;text-align:center';
-function showHome(v){stopWatching();leaveAttempt();pDown=false;labG.holding=false;closeOv();clearTimeout(prepT);clearTimeout(runT);clearTimeout(autoT);resetSeries();invite=null;state='IDLE';if(MUS)MUS.stop();bgTheme('home',.6);
- $('freeexit').hidden=true;app.classList.remove('perfect','casual','playing','gp');
+function showHome(v){freeOrigin='';eligibleReplay=null;stopWatching();leaveAttempt();pDown=false;labG.holding=false;closeOv();clearTimeout(prepT);clearTimeout(runT);clearTimeout(autoT);resetSeries();invite=null;state='IDLE';if(MUS)MUS.stop();bgTheme('home',.6);
+ $('freeexit').hidden=true;app.classList.remove('perfect','casual','playing','gp','turn');
+ if(v==='profile'){statsView();return;}
  if(v==='collection'||v==='collectionBack'){drawCollection(v==='collectionBack');return;}
  const dc=META.dcase||0,nu=META.unl.length,cl=window.__cl,jd=dayNum(),jj=META.jour&&META.jour.d===jd?META.jour:null,jst=jStreak();
  const top=`<div style="display:flex;gap:8px;justify-content:center;margin-bottom:16px"><a href="../?src=1000" style="${TOPLINK}">← ACCUEIL</a><a href="../arcade/?src=1000" style="${TOPLINK};color:#ff8a5c;border:2px solid #ff8a5c">🕹️ MILLE ARCADE →</a></div>`;
@@ -2021,7 +2173,7 @@ document.addEventListener('keydown',e=>{if(e.repeat||e.target.tagName==='INPUT'|
  if(e.key===' '||e.key==='Enter'){if(e.target.tagName==='BUTTON'&&!e.target.hidden)return;e.preventDefault();labG.px=labG.py=null;pDown=true;onTap();}});
 document.addEventListener('visibilitychange',()=>{
  if(!document.hidden)return;pDown=false;labG.holding=false;
- if((series?.safe||(series?.id==='grandprix'&&series.count))&&!series.done){endSeries('pause');return;}
+ if((series?.safe||(['grandprix','virage'].includes(series?.id)&&series.count))&&!series.done){endSeries('pause');return;}
  leaveAttempt();
  if(state==='RUNNING'||state==='PREPARING'){clearTimeout(prepT);clearTimeout(runT);setState('IDLE');}
 });
@@ -2030,15 +2182,19 @@ document.addEventListener('visibilitychange',()=>{
 function layout(){const h=$('promo').offsetHeight;$('surface').style.setProperty('--pt',h+'px');}
 window.addEventListener('resize',()=>{
  layout();
- if(G?.id!=='grandprix'||!$('home').hidden||!M.cv)return;
+ if(!['grandprix','virage'].includes(G?.id)||!$('home').hidden||!M.cv)return;
  const r=mech.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);
  labG.W=r.width;labG.H=r.height;M.cv.width=Math.max(1,r.width*d);M.cv.height=Math.max(1,r.height*d);
- M.cx.setTransform(d,0,0,d,0,0);LS.scene=null;
+ M.cx.setTransform(d,0,0,d,0,0);LS.scene=null;LS.track=null;LS.renderedIdle=false;
 });
 
 let labLast=performance.now();
 function frame(now){const ldt=Math.min(.05,(now-labLast)/1000);labLast=now;
  if(G&&G.lab&&LS){
+  if(G.id==='virage'){
+   if(!$('home').hidden||document.hidden||state==='RESULT'||state==='IDLE'&&LS.renderedIdle){requestAnimationFrame(frame);return;}
+   LS.renderedIdle=state==='IDLE';
+  }
   if(G.id==='grandprix'&&(!$('home').hidden||document.hidden||state==='RESULT'||(state==='IDLE'&&LS.scene&&LS.renderedIdle))){requestAnimationFrame(frame);return;}
   if(G.id==='grandprix')LS.renderedIdle=state==='IDLE';
   if(state==='RUNNING'){const t=now-startAt,sub=4;for(let i=0;i<sub&&state==='RUNNING';i++)LABM[G.id].update(LS,t-(sub-1-i)*ldt*1000/sub,ldt/sub,labG);if(state==='RUNNING')LS._t=t;}
@@ -2105,7 +2261,7 @@ layout();setNav();newRound();requestAnimationFrame(frame);if(!pendingRelay)claim
 visitSource();
 window.__k={classicShareState,sendRelay,relayEvent,classicBegan,classicEnded,classicExit,META,saveMeta,tone,buzz,ev,SB,sbRpc,PID:()=>PID,toast,showHome,music:id=>{if(MUS){if(id)MUS.play('classic_'+id);else MUS.stop();}}};
 window.addEventListener('pagehide',()=>{
- if(series?.id==='grandprix'&&!series.done&&series.count)saveSeries(series);
+ if((series?.id==='grandprix'||series?.id==='virage')&&!series.done&&series.count)saveSeries(series);
  leaveAttempt();
 });
 window.addEventListener('DOMContentLoaded',()=>{
@@ -2114,7 +2270,8 @@ window.addEventListener('DOMContentLoaded',()=>{
  app.style.visibility='';if(opened)return;
  if(openRelay(q.get('relais')))return;
  if(pendingRelay)showHome();
- if(id==='f1'&&hasGP)playFree('grandprix','link');
+ if(id==='f1'&&hasTurn)playFree('virage','link');
+ else if(q.get('go')==='stats')showHome('profile');
  else if(id&&catalogueIds().includes(id))playFree(id,'link');
  else if(q.get('go')==='jeux')showHome('collection');
 });

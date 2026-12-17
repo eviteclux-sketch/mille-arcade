@@ -87,7 +87,7 @@ function showAll(){
  const g=boot();g.choose('collection');
  const menu=g.get('home').innerHTML;
  const ids=[...menu.matchAll(/data-h="pick:([a-z0-9_]+)"/g)].map(m=>m[1]);
- assert.equal(new Set(ids).size,41);assert.equal(ids.length,41);assert.equal(g.api.GAME_IDS.length,29);
+ assert.equal(new Set(ids).size,42);assert.equal(ids.length,42);assert.equal(g.api.GAME_IDS.length,29);
  for(const id of ids){
   process.stdout.write(id+" ");
   const game=boot('?jeu='+id);
@@ -107,7 +107,7 @@ function showAll(){
   assert.equal(before,JSON.stringify([p.J,p.META.dcase,p.META.lives,p.META.unl,p.META.pb]),id);
   assert(!log.some(r=>['play','classic_over','classic_start','stage'].includes(r.kind)),id+' must not submit ranked results');
  }
- console.log('41/41 free games launched, basic input, exit, ranked data preserved');
+ console.log('42/42 free games launched, basic input, exit, ranked data preserved');
 }
 showAll();
 function paths(){
@@ -129,7 +129,7 @@ function paths(){
  function gamePrefs(){return gStore().get('@1000_selection_v1')}
  function gStore(){return {get:k=>win.localStorage.getItem(k)}}
  assert.equal(pref.by.snake.again,1);assert.equal(pref.by.snake.retry,1);assert.equal(pref.by.snake.wins,1);
- assert.equal(pref.by.snake.fails,1);assert.equal(pref.by.snake.choices,1);
+ assert.equal(pref.by.snake.fails,1);assert.equal(pref.by.snake.choices,undefined);assert.equal(pref.by.snake.opens,1);
  console.log('Snake: turn buffering, arrows, cancel, background, restart, eating, win/loss, voluntary replay and retry OK');
 }
 paths();
@@ -457,7 +457,7 @@ async function raceTests(){
   assert.equal(run.count,Math.floor(a.m));assert(run.count>1350);
   assert.match(g.get('chainBox').innerHTML,/Défi remporté/);
   assert.match(g.get('chainBox').innerHTML,/dépassements/);
-  assert.equal(JSON.parse(g.store.get('@1000_selection_v1')).by.grandprix.chain,run.count);
+  assert.equal(JSON.parse(g.store.get('@1000_selection_qa_v1')).by.grandprix.chain,run.count);
   let link;
   g.win.navigator.share=async s=>{link=s;};await g.api.sendRelay(run);
   assert(link.text.includes('m à battre'));assert.equal(link.url,g.api.relayLink(run));
@@ -472,7 +472,7 @@ async function raceTests(){
  }
  const store=new Map(), stale=boot('?jeu=grandprix',360,740,store);
  stale.win.emit('DOMContentLoaded');
- const g=boot('?jeu=f1',390,844,store);g.win.emit('DOMContentLoaded');
+ const g=boot('?jeu=grandprix',390,844,store);g.win.emit('DOMContentLoaded');
  assert.equal(g.p.G.id,'grandprix');g.get('gpGo').emit('click');ready(g);
  g.advance(4600);assert.equal(g.p.state,'RESULT');assert(!g.api.chain.safe);
  assert(g.api.chain.count>=99&&g.api.chain.count<=101);assert.equal(g.api.chain.passes,0);
@@ -495,3 +495,105 @@ async function raceTests(){
  console.log('Grand Prix: 4 sizes past 1550 m, 5 speeds, tap, drag, keyboard, replay, duel and record OK');
 }
 raceTests().catch(e=>{console.error(e);process.exitCode=1;});
+
+// Virage parfait: use inputs and the game clock, including real hit boundaries.
+function virageTests(){
+ const key='@1000_selection_v1';
+ const pref=g=>JSON.parse(g.store.get(key)).by.virage;
+ function open(query,w=390,h=844){
+  const g=boot(query,w,h);g.win.emit('DOMContentLoaded');
+  assert.equal(g.p.G.id,'virage');assert(g.get('app').classList.contains('turn'));
+  g.get('turnGo').emit('click');ready(g);return g;
+ }
+ function centre(g,i=0){
+  const s=g.p.LS;
+  assert(s.low<s.target&&s.target<s.high);
+  g.advance(s.due-s.t);
+  if(i%2)g.key(' ');else g.tap(160,409);
+  assert.equal(g.p.state,'RUNNING');
+ }
+ const route=[];
+ for(const [w,h] of [[320,568],[360,740],[390,844],[844,390]]){
+  const g=open('?jeu=f1',w,h),s=g.p.LS;
+  assert(!g.log.some(e=>e.kind==='sel_choice'));assert.equal(s.due,1550);assert.equal(s.tol,235);
+  const n=w===390?40:6;
+  for(let i=0;i<n;i++){
+   assert.equal(s.level,Math.min(5,i+1));
+   assert(s.tol>=89&&s.tol<=235);
+   if(w===390)route.push([s.target,s.duration,s.tol]);
+   if(i===2)g.win.emit('resize');
+   centre(g,i);g.advance(20);g.tap();
+   assert.equal(g.api.chain.count,i+1);assert.equal(g.api.chain.points,(i+1)*1000);
+   assert.equal(g.api.chain.safe,i>=2);assert.equal(g.get('chainBar').hidden,i<2);
+   if(i===2)assert.match(g.get('turnStatus').textContent,/Objectif atteint/);
+  }
+  g.advance(2500);assert.equal(g.p.state,'RESULT');
+  assert.equal(pref(g).chain,n);assert.equal(pref(g).freePlay,undefined);
+  assert.equal(g.log.filter(e=>e.kind==='sel_goal').length,1);
+  assert.match(g.get('chainBox').innerHTML,/Nouveau record/);
+  if(w===390){
+   const f=open(new URL(g.api.relayLink(g.api.chain)).search,320,568);
+   assert.equal(f.api.chain.duel.mark,n);
+   for(const expected of route){
+    const t=f.p.LS;
+    assert.deepEqual([t.target,t.duration,t.tol],expected);
+    centre(f);
+   }
+   centre(f);assert.match(f.get('turnStatus').textContent,/Défi remporté/);
+   f.get('chainNext').emit('click');assert(f.api.chain.done);
+   assert.equal(pref(f).freePlay,undefined);
+  }
+  g.get('freeagain').emit('click');ready(g);
+  assert.equal(g.api.chain.count,0);assert.equal(g.p.LS.level,1);
+  g.advance(500);g.tap();assert.match(g.get('chainBox').innerHTML,/Trop tôt de 815 ms/);
+  assert.equal(pref(g).chain,n);assert(!g.log.some(e=>e.kind.startsWith('sel_menu_')));
+ }
+ for(const delta of [-236,-235,-18,0,18,235,236]){
+  const g=open('?jeu=virage');g.advance(1550+delta);g.tap();
+  assert.equal(g.api.chain.count,Math.abs(delta)<=235?1:0);
+  assert.equal(g.api.chain.points,Math.abs(delta)>235?0:Math.abs(delta)>18?600:1000);
+  if(Math.abs(delta)>235)assert(g.get('chainBox').innerHTML.includes((delta<0?'Trop tôt':'Trop tard')+' de 1 ms'));
+ }
+ console.log('Virage: 4 sizes, touch, keyboard, 5 stages, 40 uninterrupted turns, precision boundaries, seeded relay and instant retry OK');
+ const menu=(g)=>{g.choose('collection');g.choose('pick:virage');g.tap();ready(g);};
+ const g=boot();menu(g);
+ g.advance(2100);assert.match(g.get('chainBox').innerHTML,/Zone dépassée/);
+ g.get('freeagain').emit('click');ready(g);
+ for(let i=0;i<4;i++)centre(g,i);
+ g.advance(2600);g.get('freeagain').emit('click');ready(g);
+ centre(g);g.doc.hidden=true;g.doc.emit('visibilitychange');assert(g.api.chain.done);
+ const m=pref(g).freePlay;
+ assert.deepEqual([m.days,m.returns,m.starts,m.won,m.lost,m.again,m.retry],[1,0,3,1,1,1,1]);
+ assert.equal(g.log.filter(e=>e.kind==='sel_menu_again').length,1);
+ assert.equal(g.log.filter(e=>e.kind==='sel_menu_retry').length,1);
+ const saved=JSON.parse(g.store.get(key));saved.by.virage.freePlay.day--;
+ g.store.set(key,JSON.stringify(saved));
+ const next=boot('',390,844,g.store);menu(next);
+ assert.equal(pref(next).freePlay.returns,1);assert.equal(pref(next).freePlay.days,2);
+ const stats=boot('?go=stats',390,844,g.store);stats.win.emit('DOMContentLoaded');
+ const view=stats.get('home').innerHTML;
+ assert.match(view,/Mes parties/);assert.match(view,/1 jour de retour/);
+ assert.match(view,/Rejoué après succès · 1 sur 1/);assert.match(view,/Retenté après échec · 1 sur 1/);
+ const qa=boot('?src=qa_turn');menu(qa);qa.advance(2500);
+ assert(!qa.store.has(key));assert.equal(qa.log.length,0);
+ const tr=boot();tr.p.META.unl.push('gravity');tr.choose('g'+tr.api.GAME_IDS.indexOf('gravity'));
+ tr.tap();ready(tr);tr.advance(4900);
+ assert.equal(JSON.parse(tr.store.get(key)).by.gravity.freePlay,undefined);
+ for(const star of [false,true]){
+  const by={grandprix:{star,chain:933}},shelf=['grandprix','hachette','snake','circuit'];
+  const saved=new Map([[key,JSON.stringify({by,shelf,switched:Math.floor(Date.now()/86400000)})]]);
+  const old=boot('',360,740,saved);old.choose('collection');
+  const data=JSON.parse(saved.get(key));
+  assert.equal(data.shelf[0],star?'grandprix':'virage');assert.equal(data.by.grandprix.chain,933);
+  assert.match(old.get('home').innerHTML,/pick:virage/);assert.match(old.get('home').innerHTML,/pick:grandprix/);
+ }
+ // An older count of retries must not beat returning to a game on two days.
+ const by={hachette:{ignored:4},pulse:{retry:500,again:800,freePlay:{again:0,repeat:0,won:0,classic:0,retry:500,returns:0}},
+  gravity:{freePlay:{again:1,repeat:0,won:4,classic:0,retry:0,returns:1}}};
+ const shelf=['virage','snake','hachette','circuit'];
+ const roster=new Map([[key,JSON.stringify({by,shelf,switched:0})]]);
+ const group=boot('',390,844,roster);group.choose('collection');
+ assert.equal(JSON.parse(roster.get(key)).shelf[2],'gravity');
+ console.log('Preferences: menu returns, win vs. loss replays, pause, practice, QA, existing records and favourites OK');
+}
+virageTests();
