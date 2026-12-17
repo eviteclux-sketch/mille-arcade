@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7 rondins. Tu fais 8 ? · 1.000</title>
+<meta name="description" content="Choisis le côté sans branche. Au huitième coup, les indices disparaissent. Passe ton record à un ami sur la même série.">
+<meta name="theme-color" content="#090e12">
+<meta property="og:url" content="https://jeux.eviteclux.com/7/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="1.000">
+<meta property="og:title" content="7 rondins. Tu fais 8 ?">
+<meta property="og:description" content="À gauche ou à droite ? Bats la série, puis envoie la même à un ami. Sans inscription.">
+<meta property="og:image" content="https://jeux.eviteclux.com/7/relais.jpg">
+<meta property="og:image:alt" content="Hachette · Le défi des 7 rondins">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://jeux.eviteclux.com/7/relais.jpg">
+<style>body{display:grid;place-items:center;min-height:90svh;background:#090e12;color:white;font:16px system-ui}a{display:block;color:#111;background:#d4ff00;text-decoration:none;padding:1em 2em;border-radius:20px;text-align:center;font-weight:800}</style>
+</head>
+<body>
+<main><h1>7 rondins. Tu fais 8 ?</h1><a href="/1000/?relais=hachette.7bois.1000.7.0&amp;src=defi7">Jouer à Hachette</a></main>
+<script>
+const input=new URLSearchParams(location.search);
+const q=new URLSearchParams({relais:'hachette.7bois.1000.7.0',src:'defi7',utm_campaign:'relais7'});
+for(const key of ['src','utm_source','utm_campaign','utm_medium','utm_content']){
+ const value=input.get(key);
+ if(value&&/^[a-z0-9_-]{1,24}$/i.test(value)&&value!=='fb_ads')q.set(key,value);
+}
+location.replace('/1000/?'+q.toString());
+</script>
+</body></html>

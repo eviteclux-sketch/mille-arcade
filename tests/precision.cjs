@@ -5,7 +5,7 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const assert=require('node:assert/strict');
 const root=path.resolve(process.argv[2]||path.join(__dirname,'..'));
 const html=fs.readFileSync(path.join(root,'1000/index.html'),'utf8');
-function boot(search='',w=390,h=844,store=new Map()){
+function boot(search='',w=390,h=844,store=new Map(),navigator={}){
  let now=0,id=0,frames=new Map,timers=new Map,log=[],elements={},seed=12;
  const canvas=new Proxy({measureText:s=>({width:String(s).length*8}),createLinearGradient:()=>({addColorStop(){}}),createRadialGradient:()=>({addColorStop(){}})},{
   get:(o,k)=>k in o?o[k]:(...a)=>{if(k==='arc')assert.ok(a[2]>=0,'negative radius');for(const v of a)if(typeof v==='number')assert.ok(Number.isFinite(v),'invalid geometry '+k)}
@@ -31,7 +31,7 @@ function boot(search='',w=390,h=844,store=new Map()){
  const get=i=>elements[i]||null,doc=new El('document'),win=new El('window');
  doc.innerHTML=html.split('<body>')[1].split('<script')[0];
  Object.assign(doc,{getElementById:get,createElement:t=>new El('',t),querySelectorAll:()=>[],body:new El()});
- Object.assign(win,{navigator:{},performance:{now:()=>now},document:doc,window:win,console,URLSearchParams,URL,location:{search,href:'https://test.invalid/1000/'+search,hash:''},
+ Object.assign(win,{navigator,performance:{now:()=>now},document:doc,window:win,console,URLSearchParams,URL,location:{hostname:'jeux.eviteclux.com',search,href:'https://test.invalid/1000/'+search,hash:''},
    devicePixelRatio:2,innerWidth:w,innerHeight:h,crypto:{randomUUID:()=>String(1)},atob,btoa,Math:Object.create(Math),
    requestAnimationFrame:f=>{frames.set(++id,f);return id},cancelAnimationFrame:i=>frames.delete(i),
    setTimeout:(f,n)=>{timers.set(++id,{t:now+n,f});return id},clearTimeout:i=>timers.delete(i),
@@ -49,7 +49,7 @@ function boot(search='',w=390,h=844,store=new Map()){
    const end=code.lastIndexOf('})();');
    assert(end>0,'core script not found');
    code=code.slice(0,end)+`
-    window.test={showHome,begin,defiStart,LABM,labG,DEFI_ORDER,jourGames,GAME_IDS,get mode(){return mode}};
+    window.test={showHome,begin,defiStart,LABM,labG,DEFI_ORDER,jourGames,GAME_IDS,get mode(){return mode},get chain(){return series},get run(){return D},get day(){return JD},jourStart,relayLink,relayParse,sendRelay,openRelay,caseSpeed,trainLvl,defiNext,jourNext,playFree};
     window.testState={get LS(){return LS},get G(){return G},get J(){return J},get META(){return META},
       get state(){return state},tapAfter(ms){startAt=performance.now()-ms;onTap();}};
    `+code.slice(end);
@@ -121,9 +121,9 @@ function paths(){
  // Apples, using the real movement, actual collision and result code.
  p.LS.apple=[3,2];advance(340);assert.equal(p.LS.ate,1);
  p.LS.apple=[3,1];advance(330);assert.equal(p.LS.ate,2);
- p.LS.apple=[3,0];advance(330);assert.equal(p.LS.ate,3);assert.equal(p.state,'RESULT');
+ p.LS.apple=[3,0];advance(330);assert.equal(p.LS.ate,3);assert.equal(p.state,'RUNNING');assert(api.chain.safe);assert(!p.LS.over);
  advance(1900);assert.equal(p.state,'RESULT','no replay without a choice');
- get('freeagain').emit('click');advance(2500);assert.equal(p.state,'RESULT');
+ get('freeagain').emit('click');advance(2900);assert.equal(p.state,'RESULT');
  get('freeagain').emit('click');advance(500);get('freeagain').emit('click');advance(500);
  const pref=JSON.parse(gamePrefs());
  function gamePrefs(){return gStore().get('@1000_selection_v1')}
@@ -136,12 +136,12 @@ paths();
 function wins(){
  for(const id of ['gap','needle','match']){
   const {p,tap,advance,doc,win}=boot('?jeu='+id);win.emit('DOMContentLoaded');tap();advance(934);assert.equal(p.state,'RUNNING');p.tapAfter(p.G.targetMs);
-  assert.equal(p.state,'RESULT');assert.equal(p.G.score,1000,id);
+  assert.equal(p.state,'PREPARING');assert.equal(win.test.chain.firstScore,1000,id);
  }
  for(const id of ['hachette','pulse','circuit']){
   const {p,tap,point,advance,doc,win}=boot('?jeu='+id);win.emit('DOMContentLoaded');tap();advance(275);
   let s=p.LS;
-  if(id==='hachette'){for(const side of s.sides){advance(175);tap(side<0?318:66);}}
+  if(id==='hachette'){for(const side of s.sides.slice(0,s.n)){advance(175);tap(side<0?318:66);}}
   if(id==='pulse'){advance(s.entry-20);point('down');advance(s.exit-s.entry);point('up');}
   if(id==='circuit'){
    let i=0,incoming=8;
@@ -152,7 +152,7 @@ function wins(){
     i+=goRight?1:s.n;incoming=goRight?8:1;
    }
   }
-  assert.equal(p.state,'RESULT',id);assert(p.G.score>920,id);
+  assert(['RUNNING','PREPARING'].includes(p.state),id);assert(win.test.chain.safe,id);assert(win.test.chain.firstScore>920,id);
  }
  console.log('6/6 additions solved through the engine');
 }
@@ -199,3 +199,129 @@ function measure(){
  console.log('Local rotation protects favourites and difficult titles. Old URLs, daily and case 3 OK');
 }
 measure();
+
+function ready(g){
+ for(let i=0;i<190&&g.p.state!=='RUNNING';i++)g.advance(16);
+ assert.equal(g.p.state,'RUNNING',g.p.G.id);
+}
+function seriesTests(){
+ const g=boot('?go=defi'),{api,p,get,advance,doc}=g;
+ assert.equal(api.caseSpeed(4),1.3);assert.equal(api.caseSpeed(27),3);assert.equal(api.trainLvl(3),7);
+ g.tap();ready(g);
+ const first=p.G.targetMs;
+ p.tapAfter(first);
+ assert.equal(api.run.k,1);assert.equal(p.META.dcase,1);assert.equal(api.run.lives,3);
+ assert(api.chain.safe);assert.equal(api.chain.count,1);assert(p.META.unl.includes('circle'));assert(p.G.targetMs<first);
+ const points=api.run.score;
+ for(let i=0;i<22;i++){ready(g);p.tapAfter(p.G.targetMs);}
+ assert.equal(api.chain.count,23);assert.equal(api.chain.points,23000);
+ assert.equal(api.run.k,1);assert.equal(api.run.score,points);assert.equal(api.run.wins,1);
+ assert.equal(g.log.filter(e=>e.kind==='play').length,1);
+ ready(g);p.tapAfter(8);advance(1600);
+ assert.equal(api.run.lives,3);assert.equal(api.run.k,1);assert.equal(p.META.dfail,0);assert(!get('chainCard').hidden);
+ get('freeagain').emit('click');assert.equal(p.G.id,'stop');assert.equal(api.run.k,1);
+ ready(g);p.tapAfter(p.G.targetMs);get('chainNext').emit('click');
+ assert.equal(p.G.id,'snake');assert.equal(api.run.k,2);assert.equal(api.run.lives,3);
+ ready(g);const s=p.LS;const old=s.step;
+ for(let i=0;i<4;i++){s.apple=[4+i,4];api.LABM.snake.advanceCell(s,api.labG);}
+ assert(s.step<old);assert.equal(s.ate,4);assert(!s.over);assert.equal(api.run.k,3);assert.equal(p.META.dcase,3);
+ advance(3400);assert.equal(p.state,'RESULT');assert.equal(api.run.lives,3);assert.equal(p.META.dfail,0);
+ assert.equal(api.run.wins,3);assert.equal(g.log.filter(e=>e.kind==='sel_path').length,3);
+ const board=boot();board.p.META.dcase=5;board.api.defiStart();ready(board);
+ const seq=board.api.chain;
+ // This fixture reaches the real threshold via simulation of a passed result, within the test VM.
+ board.api.labG.finish({err:0,tol:board.p.G.thr,detail:'OK'});
+ assert(seq.safe);assert.equal(board.api.run.k,6);assert.equal(board.api.run.up.bonus,300);
+ board.get('chainNext').emit('click');assert(!board.get('lvlup').hidden);assert.equal(board.api.run.up,null);
+ const daily=boot('?go=jour');
+ for(let i=0;i<5;i++){
+  daily.tap();ready(daily);const id=daily.p.G.id;
+  if(daily.p.G.lab)daily.api.labG.finish({err:0,tol:daily.p.G.thr});
+  else if(id==='time')daily.p.tapAfter((Math.floor((daily.p.G.targetMs-10000)/6))*(((daily.p.G.targetMs-10000)%6)+.5));
+  else daily.p.tapAfter(id==='ripple_lock'?daily.p.G.targetMs-150:daily.p.G.targetMs);
+  assert(daily.api.chain.safe,id);assert.equal(daily.api.day.res.length,i+1);
+  if(i===4)assert(daily.p.META.jour.done);
+  daily.get('chainNext').emit('click');
+ }
+ assert.equal(daily.p.META.jour.res.length,5);assert(daily.p.META.jour.total<=5000);
+ const b=boot('?jeu=sort');b.win.emit('DOMContentLoaded');b.tap();ready(b);
+ for(let i=0;i<48;i++){b.advance(i?275:550);const st=b.p.LS;b.tap(st.items[st.i]==='b'?20:345);}
+ assert.equal(b.api.chain.count,48);assert(b.p.LS.win<=390);
+ b.advance(1000);assert(b.api.chain.done);
+ const f=boot('?jeu=hachette');f.win.emit('DOMContentLoaded');f.tap();ready(f);
+ for(let i=0;i<310;i++){f.advance(125);f.tap(f.p.LS.sides[i]===1?10:320);}
+ assert.equal(f.api.chain.count,310);assert.equal(f.p.state,'RUNNING'); // > 25 seconds
+ f.doc.hidden=true;f.doc.emit('visibilitychange');assert(f.api.chain.done);assert.equal(f.p.state,'RESULT');
+ console.log('23 precise rounds, same board, next case, daily, 310 chops and 48 sorts: OK');
+}
+seriesTests();
+async function relayTests(){
+ const challenge='?relais=hachette.7bois.1000.7.0&utm_source=facebook&utm_campaign=bois&utm_content=one';
+ const a=boot(challenge),b=boot(challenge,360,720);
+ for(const g of [a,b]){g.win.emit('DOMContentLoaded');g.tap();ready(g);assert.equal(g.p.G.id,'hachette');}
+ assert.deepEqual([...a.p.LS.sides],[...b.p.LS.sides]);
+ for(let i=0;i<9;i++){
+  const side=a.p.LS.sides[i];a.advance(250);a.tap(side===1?20:340);
+ }
+ a.advance(300);a.tap(a.p.LS.sides[9]===1?340:20);
+ assert(a.api.chain.done);assert.equal(a.api.chain.count,9);
+ assert(a.log.some(e=>e.kind==='visit'&&e.game==='facebook'));
+ assert(a.log.some(e=>e.kind==='sel_utm_campaign'&&e.game==='bois'));
+ assert(a.log.some(e=>e.kind==='sel_r_end'&&e.passed));
+ let copied='';a.win.navigator.clipboard={writeText:async t=>{copied=t;}};
+ await a.api.sendRelay(a.api.chain,true);
+ assert.equal(copied,a.api.relayLink(a.api.chain));
+ assert.equal(new URL(copied).searchParams.get('relais'),'hachette.7bois.1000.9.1');
+ let shared=null;a.win.navigator.share=async q=>{shared=q};await a.api.sendRelay(a.api.chain);
+ assert.equal(shared.url,copied);assert(!shared.url.includes('pseudo'));
+ a.win.navigator.share=async()=>{throw {name:'AbortError'}};await a.api.sendRelay(a.api.chain);
+ assert.equal(a.log.filter(e=>e.kind==='sel_r_native').length,1);
+ const c=boot(new URL(copied).search);c.win.emit('DOMContentLoaded');c.tap();ready(c);
+ assert.equal(c.api.chain.duel.mark,9);assert.deepEqual([...c.p.LS.sides],[...b.p.LS.sides]);
+ c.advance(14000);assert(c.api.chain.done);
+ assert(c.api.relayLink(c.api.chain).includes('.9.2&'));assert.equal(c.p.META.dcase,0);
+ for(const bad of ['__proto__.1.1000.4.0','snake.1.10.999.0','bad','snake.1.1000.1.9999','snake.000.1000.1.1','<script>.1.1000.3.0'])assert.equal(c.api.relayParse(bad),null);
+ console.log('Seeded challenge, handoff, UTMs, share, cancel and retry: OK');
+}
+relayTests().catch(e=>{console.error(e);process.exitCode=1;});
+
+function extendedChecks(){
+ const l=boot('?c='+Buffer.from(JSON.stringify({g:'circle',s:800,t:2})).toString('base64url'));
+ l.advance(100);l.get('ov').hidden=true;l.tap();ready(l);assert.equal(l.p.G.targetMs,850);
+ l.p.tapAfter(850);assert(l.api.chain.safe);ready(l);l.p.tapAfter(l.p.G.targetMs);
+ assert.equal(l.api.chain.count,2);assert.equal(l.log.filter(e=>e.kind==='challenge_play').length,1);
+ l.get('chainNext').emit('click');assert(!!l.get('rematch'));assert(l.api.chain.done);
+ const tr=boot('?jeu=tetris');tr.win.emit('DOMContentLoaded');tr.tap();ready(tr);
+ for(let i=0;i<60;i++){
+  const s=tr.p.LS;s.p.x=s.p.c;tr.tap();tr.advance(830);
+  assert.equal(tr.api.chain.count,i+1);
+ }
+ const s=tr.p.LS;s.p.x=s.p.c===0?2:0;tr.tap();tr.advance(920);
+ assert(tr.api.chain.done);assert.equal(tr.api.chain.count,60);
+ const q=boot('?relais=hachette.7bois.1000.7.0&src=qa_test');q.win.emit('DOMContentLoaded');q.tap();ready(q);
+ q.advance(13000);assert.equal(q.log.length,0);
+ const dnt=boot('?relais=hachette.7bois.1000.7.0',390,844,new Map(),{doNotTrack:'1'});dnt.win.emit('DOMContentLoaded');dnt.tap();ready(dnt);
+ assert(!dnt.log.some(e=>e.kind.startsWith('sel_')));
+ const c=boot('?jeu=helix');c.win.emit('DOMContentLoaded');
+ const obj=c.win.__cl.S,link=c.api.relayLink(obj.relay),copy=boot(new URL(link).search);copy.win.emit('DOMContentLoaded');
+ assert.equal(JSON.stringify(obj.disc),JSON.stringify(copy.win.__cl.S.disc));
+ assert.equal(copy.win.__cl.S.relay.duel.hop,1);
+ const loss=boot('?go=defi');loss.tap();ready(loss);loss.p.tapAfter(2);
+ assert.equal(loss.api.run.lives,2);assert.equal(loss.api.run.k,0);assert(!loss.api.chain.safe);
+ assert.equal(loss.p.META.dfail,1);loss.advance(1250);assert(loss.api.run.speed<1);
+ console.log('Legacy duel, 60 drops, seeded classic, QA exclusions, privacy and early loss OK');
+}
+extendedChecks();
+function quickTouch(){
+ const url='?relais=hachette.7bois.1000.7.0';
+ const g=boot(url);assert.equal(g.p.G.id,'hachette');g.tap();g.tap(290);ready(g);
+ g.win.emit('DOMContentLoaded');assert.equal(g.api.chain.count,1);assert.equal(g.log.filter(e=>e.kind==='sel_r_open').length,1);
+ for(const a of ['Left','Left','Right','Right','Left','Left','Right','Right']){g.advance(165);g.key('Arrow'+a);}
+ assert.equal(g.api.chain.count,9);
+ assert(g.api.relayLink(g.api.chain).includes('.9.1&'));
+ g.get('chainNext').emit('click');g.advance(450);g.get('relayLocal').emit('click');
+ assert.equal(g.api.chain.duel.mark,9);
+ const r=boot('?relais=bad');r.win.emit('DOMContentLoaded');assert(!r.get('home').hidden);
+ console.log('Immediate launch, quick touch, keyboard, handset handoff and malformed link OK');
+}
+quickTouch();
