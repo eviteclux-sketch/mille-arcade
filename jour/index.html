@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1.000 · Le défi du jour</title>
+<meta name="description" content="Cinq jeux d’adresse chaque jour. Un essai par jeu, un score sur 5 000 et une série à prolonger. Joue gratuitement dans ton navigateur, sans compte.">
+<meta name="theme-color" content="#0a0c11">
+<link rel="icon" type="image/png" href="https://jeux.eviteclux.com/jour/icone.png">
+<link rel="alternate" hreflang="fr" href="https://jeux.eviteclux.com/jour/">
+<meta property="og:url" content="https://jeux.eviteclux.com/jour/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="1.000">
+<meta property="og:title" content="5 jeux aujourd’hui. Qui fera le meilleur score ?">
+<meta property="og:description" content="Un essai par jeu. Bats ton record, puis défie tes amis sur les cinq mêmes jeux du jour.">
+<meta property="og:image" content="https://jeux.eviteclux.com/jour/defi.jpg">
+<meta property="og:image:alt" content="1.000 · Le défi du jour. Cinq jeux, un score sur 5 000.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://jeux.eviteclux.com/jour/defi.jpg">
+<style>
+body{display:grid;place-items:center;min-height:90svh;background:#0a0c11;color:#fff;font:18px/1.5 system-ui;margin:0}
+main{width:min(86%,380px)}h1{font-size:clamp(34px,8vw,42px);line-height:1.04;letter-spacing:-.04em}p{color:#d8dfe8}
+a{display:block;color:#111;background:#d4ff00;text-decoration:none;padding:1em;border-radius:20px;text-align:center;font-weight:800}
+</style>
+</head>
+<body>
+<main><h1>1.000 · Le défi du jour</h1><p>Cinq jeux d’adresse, un essai par jeu. Après chaque réussite, continue ta série sans risquer ton score du jour.</p><a href="/1000/?go=jour&amp;src=jour">Jouer gratuitement</a></main>
+<script>
+const input=new URLSearchParams(location.search);
+const q=new URLSearchParams({go:'jour',src:'jour',utm_campaign:'defi_du_jour'});
+try{
+ const domain=new URL(document.referrer).hostname.replace(/^www\./,'');
+ const from={'relaydle.com':'relaydle','dlegames.gg':'dlegames','playlin.io':'playlin','dailygamestoplay.com':'dailygames'}[domain];
+ if(from)q.set('src',from);
+}catch{}
+for(const key of ['src','utm_source','utm_campaign','utm_medium','utm_content']){
+ const value=input.get(key);
+ if(value&&/^[a-z0-9_-]{1,24}$/i.test(value))q.set(key,value);
+}
+location.replace('/1000/?'+q.toString());
+</script>
+</body></html>

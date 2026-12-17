@@ -6,8 +6,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#070709">
 <link rel="preload" href="classiques.js?v=5" as="script">
-<title>1.000</title>
-<meta name="description" content="1.000 — 40 jeux d’adresse : toucher, maintenir, glisser, tracer, viser. Un seul doigt.">
+<link rel="icon" type="image/png" href="/jour/icone.png">
+<title>1.000 · 40 jeux d’adresse gratuits et un défi par jour</title>
+<meta name="description" content="Joue à 40 mini-jeux gratuits dans ton navigateur. Relève les cinq défis du jour ou transmets ta meilleure série à un ami, sans installer d’application.">
 <meta property="og:image" content="https://jeux.eviteclux.com/og/og-1000.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -239,6 +240,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
  #app.casual.ready .relayHint{font-size:14px;margin-bottom:6px}
 }
 @media(max-height:440px){#app.casual.ready #views .vtop{padding:42px 0 0}#app.casual.ready #views .vbot{padding-bottom:8px}#app.casual.ready .eyebrow{display:none}}
+#app.ready:not(.casual) #mech{opacity:.16}#app.ready:not(.casual) #views .ex{color:#d2d6e0}
 </style>
 </head>
 <body>
@@ -1228,6 +1230,7 @@ function jourCard(){const j=META.jour,d=j.d,st=jStreak();
  <div class="ex" style="padding:0;margin-top:2px" id="jrk"></div>
  ${SHARE_OK?(lgList().length?`<button class="btnp wide" data-act="shareLeague" style="font-size:16px;padding:18px;margin-top:16px">📲 ENVOYER À LA LIGUE « ${esc(lgList()[0].n)} »</button><button class="btnw" data-act="shareJour">📲 DÉFIER D’AUTRES POTES</button>`
   :'<button class="btnp wide" data-act="shareJour" style="font-size:16px;padding:18px;margin-top:16px">📲 DÉFIE TES POTES</button><button class="btnw" data-act="newLeague" style="border-color:#FFD54A;color:#FFD54A">👥 CRÉE UNE LIGUE POUR TON GROUPE</button>'):''}
+ ${SHARE_OK?'<button class="btnw" data-act="inviteJour">INVITER SANS MON SCORE</button>':''}
  ${jourPending?`<div style="display:flex;gap:8px;margin-top:12px"><input id="pseudo" maxlength="16" placeholder="Ton pseudo (classement)" value="${esc(META.name)}" style="flex:1;min-width:0;background:#000;color:#fff;border:1px solid var(--muted);border-radius:12px;padding:13px;font:700 15px Inter,sans-serif"><button class="btnw" style="width:auto;margin:0;padding:13px 16px" data-act="jourName">OK</button></div>`:''}
  <button class="btnw" data-act="defi">⚡ CONTINUER À JOUER · DÉFI CASE ${(META.dcase||0)+1}</button>
  <button class="btnw" data-act="home">🏠 ACCUEIL</button>
@@ -1786,6 +1789,7 @@ const ACT={
  daily(){jourStart();},
  jour(){jourStart();},
  shareJour(){shareJour();},
+ inviteJour(){optionalEvent('jour_invite','jour');doShare('On joue aux cinq mêmes jeux aujourd’hui ? Un essai par jeu. https://jeux.eviteclux.com/jour/?src=invite_jour');},
  shareLeague(){jourSubmit();lgShare(lgList()[0],false);},
  newLeague(){lgNew();},
  mkLeague(){lgMake();},

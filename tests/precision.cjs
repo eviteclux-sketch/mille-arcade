@@ -238,12 +238,12 @@ function seriesTests(){
   daily.tap();ready(daily);const id=daily.p.G.id;
   if(daily.p.G.lab)daily.api.labG.finish({err:0,tol:daily.p.G.thr});
   else if(id==='time')daily.p.tapAfter((Math.floor((daily.p.G.targetMs-10000)/6))*(((daily.p.G.targetMs-10000)%6)+.5));
-  else daily.p.tapAfter(id==='ripple_lock'?daily.p.G.targetMs-150:daily.p.G.targetMs);
+  else daily.p.tapAfter(daily.p.G.targetMs-({ripple_lock:150,lead_drop:90}[id]||0));
   assert(daily.api.chain.safe,id);assert.equal(daily.api.day.res.length,i+1);
   if(i===4)assert(daily.p.META.jour.done);
   daily.get('chainNext').emit('click');
  }
- assert.equal(daily.p.META.jour.res.length,5);assert(daily.p.META.jour.total<=5000);
+ assert.equal(daily.p.META.jour.res.length,5);assert(daily.get('ovc').innerHTML.includes('inviteJour'));assert(daily.p.META.jour.total<=5000);
  const b=boot('?jeu=sort');b.win.emit('DOMContentLoaded');b.tap();ready(b);
  for(let i=0;i<48;i++){b.advance(i?275:550);const st=b.p.LS;b.tap(st.items[st.i]==='b'?20:345);}
  assert.equal(b.api.chain.count,48);assert(b.p.LS.win<=390);
@@ -325,3 +325,31 @@ function quickTouch(){
  console.log('Immediate launch, quick touch, keyboard, handset handoff and malformed link OK');
 }
 quickTouch();
+
+function landingTests(){
+ for(const route of ['7','jour']){
+  const page=fs.readFileSync(path.join(root,route,'index.html'),'utf8');
+  const js=page.match(/<script>([\s\S]*?)<\/script>/)[1];
+  function open(search,referrer=''){
+   let dest;
+   vm.runInNewContext(js,{URL,URLSearchParams,document:{referrer},location:{search,replace:s=>dest=s}},{timeout:200});
+   const u=new URL(dest,'https://jeux.eviteclux.com');
+   assert.equal(u.pathname,'/1000/');assert.equal(u.origin,'https://jeux.eviteclux.com');
+   return u.searchParams;
+  }
+  const q=open('?src=qa_check&utm_content=one&j=123&relais=fake&access_token=dummy&go=defi');
+  assert.equal(q.get('src'),'qa_check');assert.equal(q.get('utm_content'),'one');
+  assert(!q.has('j'));assert(!q.has('access_token'));
+  if(route==='jour'){
+   assert.equal(q.get('go'),'jour');assert(!q.has('relais'));
+   assert.equal(open('','https://relaydle.com/').get('src'),'relaydle');
+   assert.equal(open('','https://www.dlegames.gg/').get('src'),'dlegames');
+   assert.equal(open('?src=%2F','https://example.org/').get('src'),'jour');
+   const g=boot('?'+q);assert.equal(g.api.mode,'jour');assert.equal(g.api.day.games.length,5);
+  }else{
+   assert.equal(q.get('relais'),'hachette.7bois.1000.7.0');assert(!q.has('go'));
+  }
+ }
+ console.log('Both entry pages send only expected campaign information to the correct game');
+}
+landingTests();
