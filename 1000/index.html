@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#070709">
 <link rel="preload" href="classiques.js?v=5" as="script">
 <link rel="icon" type="image/png" href="/jour/icone.png">
-<title>1.000 · 40 jeux d’adresse gratuits et un défi par jour</title>
-<meta name="description" content="Joue à 40 mini-jeux gratuits dans ton navigateur. Relève les cinq défis du jour ou transmets ta meilleure série à un ami, sans installer d’application.">
+<title>1.000 · 41 jeux d’adresse gratuits et un défi par jour</title>
+<meta name="description" content="Joue à 41 mini-jeux gratuits dans ton navigateur. Relève les cinq défis du jour ou transmets ta meilleure série à un ami, sans installer d’application.">
 <meta property="og:image" content="https://jeux.eviteclux.com/og/og-1000.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -17,7 +17,7 @@
 <meta name="twitter:image" content="https://jeux.eviteclux.com/og/og-1000.png">
 <meta property="og:url" content="https://jeux.eviteclux.com/1000/">
 <meta property="og:title" content="1.000 — On te défie. Tu fais mieux ?">
-<meta property="og:description" content="40 jeux, un seul doigt. Gratuit, sans appli. Bats le score de ton pote.">
+<meta property="og:description" content="41 jeux, un seul doigt. Gratuit, sans appli. Bats le score de ton pote.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;900&display=swap" rel="stylesheet">
@@ -241,6 +241,34 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 }
 @media(max-height:440px){#app.casual.ready #views .vtop{padding:42px 0 0}#app.casual.ready #views .vbot{padding-bottom:8px}#app.casual.ready .eyebrow{display:none}}
 #app.ready:not(.casual) #mech{opacity:.16}#app.ready:not(.casual) #views .ex{color:#d2d6e0}
+/* Grand Prix sits inside the regular collection, result and relay screens. */
+#app.gp.casual #mech{opacity:1}
+#app.gp.chainEnded .gpRecord{display:none}
+#app.gp #runi,#app.gp #header,#app.gp #chainTop,#app.gp #chainGoal,#app.gp #chainNow{display:none}
+#app.gp #chainBar{display:block;right:auto;left:8px;top:calc(7px + var(--top));background:transparent;padding:0;border:0}
+#app.gp #chainBar[hidden]{display:none}
+#app.gp #freeexit,#app.gp #chainNext{border:1px solid #fff3;background:#10142dba;font-size:12px;min-height:38px;border-radius:20px;padding:8px 14px;color:#fff}
+#app.gp #freeexit::before{content:'‹ ';font-size:15px;line-height:12px}
+.gpRecord{position:absolute;right:16px;top:calc(17px + var(--top));font-size:12px;letter-spacing:.1px;font-weight:700;color:#fff}
+.gpRecord b{color:#e1ff51;padding-left:4px;font-size:14px}
+.gpLogo{position:absolute;top:calc(10% + var(--top));left:0;right:0;text-align:center;line-height:.98;font-size:min(12.7vw,61px,7.9vh);font-weight:900;font-style:italic;letter-spacing:-.07em;text-shadow:0 .075em #291c49;transform:skewX(-4deg);white-space:nowrap}
+.gpLogo b{color:#d4ff00;font-weight:900}
+.gpLogo i{display:flex;align-items:center;justify-content:center;gap:12px;color:#ffe7c0;letter-spacing:.29em;font-size:clamp(10px,1.52vh,14px);margin-top:9px;text-shadow:0 2px 6px #391f4e;font-style:normal}
+.gpLogo i:before,.gpLogo i:after{content:'';background:repeating-linear-gradient(110deg,#ffdfb4 0 4px,transparent 4px 7px);width:38px;height:7px}
+.gpLaunch{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,#070a1bdc 37%,#080b1ef5);display:grid;justify-items:center;gap:clamp(9px,1.6vh,18px);padding:clamp(28px,6.1vh,62px) 18px calc(clamp(16px,3.8vh,44px) + var(--bot))}
+.gpLaunch p{font-size:clamp(12px,1.8vh,16px);font-weight:700;line-height:1.35;color:#fff;text-align:center;text-shadow:0 2px 6px #050617}
+.gpLaunch .gpKeys{display:none}
+.gpLaunch button{pointer-events:auto;background:#d4ff00;display:flex;align-items:center;justify-content:center;gap:14px;min-height:clamp(48px,7vh,61px);border-radius:16px;width:min(100%,330px);font-size:18px;font-weight:900;color:#11152a;box-shadow:0 4px 0 #829b0c}
+.gpLaunch button:focus-visible{outline:3px solid white;outline-offset:4px}
+.gpLaunch button:active{transform:translateY(3px);box-shadow:none}
+.gpLaunch svg{width:24px;height:18px}
+.gpFlag{width:32px;height:25px;transform:skewX(-10deg);color:var(--ink)}
+#app.gp #chainCard{background:linear-gradient(#130f2c99,#0a0b1df5 46%,#090c1a)}
+#app.gp #chainBox h2{font-style:italic}
+#app.gp #chainBox .chainName{color:#ffdcba;font-weight:900}
+@media(hover:hover) and (pointer:fine){.gpLaunch .gpTouch{display:none}.gpLaunch .gpKeys{display:block}}
+@media(max-height:610px){.gpLogo{top:calc(10.3% + var(--top))}.gpLaunch{padding-top:27px;padding-bottom:calc(12px + var(--bot));gap:7px}.gpLaunch button{min-height:45px}}
+@media(max-height:470px){.gpLogo{top:calc(13% + var(--top));font-size:7.8vh}.gpLogo i{display:none}.gpLaunch{padding:10px 12px calc(7px + var(--bot));gap:5px}.gpLaunch button{min-height:39px;font-size:15px}.gpLaunch p{font-size:11px}}
 </style>
 </head>
 <body>
@@ -270,6 +298,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <div class="full" id="bonus" hidden><div class="eyebrow" style="font-size:14px;letter-spacing:3px">BONUS FRENZY</div><div id="bonusT" style="font-weight:900;font-size:30px;line-height:36px"></div><button class="pill" id="bonusC" style="position:relative;left:0;transform:none;margin-top:22px;border-color:var(--primary);color:var(--primary);padding:12px 22px">CONTINUER</button></div>
 </div>
 <script src="../ambiance.js?v=1"></script>
+<script src="grandprix.js?v=1"></script>
 <script>
 (function(){
 'use strict';
@@ -283,8 +312,10 @@ const GAME_IDS=["tangent_shot","bridge","wire","flipper","brake","ghost_fit","ca
 // old index -> index of the same game, or of the next game still in the journey
 const mapIdx=(old,i)=>{for(let k=i;k<old.length;k++){const n=GAME_IDS.indexOf(old[k]);if(n>=0)return[n,k===i];}return[0,false];};
 const LAB_IDS=new Set(["snake","tetris","brake","split","drop","gravity","ribbon","wire","memory","sort","deflect","echo","bridge","flipper","chain","tether","catcher","landing","prism","curve","balance"]);
-for(const id of ['pulse','hachette','circuit'])LAB_IDS.add(id);
+const hasGP=typeof window.Riviera==='function';
+for(const id of ['pulse','hachette','circuit','grandprix'])LAB_IDS.add(id);
 const R={
+ grandprix:{label:"GRAND PRIX",unit:"m",strict:1,min:1,lvl:0},
  hachette:{label:"HACHETTE",unit:"pts",strict:100,min:100,lvl:0},
  pulse:{label:"PULSE MATCH",unit:"ms",strict:165,min:94,lvl:20},
  circuit:{label:"CIRCUIT",unit:"pts",strict:100,min:100,lvl:0},
@@ -322,6 +353,7 @@ const R={
  blind_zero:{label:"BLIND ZERO",unit:"ms",strict:150,min:60,assist:10,tighten:6,lvl:5,maxAssist:65,range:1250,instruction:"TAP AS CLOSE TO 0.00 AS POSSIBLE"}
 };
 const HELP={
+ grandprix:["CHOISIS TA VOIE","Touche ou glisse pour doubler."],
  hachette:['TOUCHE DU CÔTÉ SANS BRANCHE.','Regarde le rondin du bas. Une fois l’objectif atteint, les indices disparaissent. Au clavier, utilise ← et →.'],
  pulse:['MAINTIENS DANS LA ZONE TURQUOISE.','Appuie à l’entrée du curseur et relâche à la sortie. Tu peux aussi garder la barre espace enfoncée.'],
  circuit:['RELIE LES DEUX BORNES.','Touche une case pour la faire pivoter et amène le courant jusqu’au point orange. Flèches et espace au clavier.'],
@@ -450,7 +482,7 @@ const MUS=window.AMB?AMB.player(()=>AC,{on:()=>META.sound,vol:.2}):null;
 const BG={cv:null,th:null};
 function bgTheme(id,sp){if(window.AMB)BG.th=AMB.bg.theme(id,sp);}
 function bgLoop(now){const c=BG.cv||(BG.cv=document.getElementById('bg3d'));
- if(c&&window.AMB&&!document.hidden&&!(window.__cl&&window.__cl.S)){const w=c.clientWidth,h=c.clientHeight,d=Math.min(1.5,devicePixelRatio||1);
+ if(c&&window.AMB&&!document.hidden&&!app.classList.contains('gp')&&!(window.__cl&&window.__cl.S)){const w=c.clientWidth,h=c.clientHeight,d=Math.min(1.5,devicePixelRatio||1);
   if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d);}
   const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);AMB.bg.draw(x,w,h,now,BG.th);}
  requestAnimationFrame(bgLoop);}
@@ -470,9 +502,10 @@ function clipRight(p,c){return clipLeft(p.map(([x,y])=>[-x,y]),-c).map(([x,y])=>
 function segInt(p,q,a,b){const r=[q[0]-p[0],q[1]-p[1]],d=[b[0]-a[0],b[1]-a[1]],den=r[0]*d[1]-r[1]*d[0];if(Math.abs(den)<1e-9)return null;const u=((a[0]-p[0])*d[1]-(a[1]-p[1])*d[0])/den,v=((a[0]-p[0])*r[1]-(a[1]-p[1])*r[0])/den;return u>=0&&u<=1&&v>=0&&v<=1?[p[0]+u*r[0],p[1]+u*r[1]]:null;}
 const pingpong=(t,len)=>{const m=t%(2*len);return m<len?m:2*len-m;};
 
-// Three free-play games. None changes the ranked course or the daily draw.
+// Free-play games. None changes the ranked course or the daily draw.
 function rounded(ctx,x,y,w,h,r){if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h);}
 const freeGames=[
+ ...(hasGP?[window.Riviera({random:playRandom,progress:raceProgress,pass:()=>{tone(720,.075,'sine',.065);buzz(9);}})]:[]),
  {id:'hachette',free:true,maxT:25000,
   init(L,sp,g){
    const n=[7,10,14][L], sides=[];
@@ -1035,21 +1068,21 @@ let state='IDLE',resAt=0,startAt=0,elapsed=0,lastRating=null,combo=0,prepT=null,
 const app=$('app'),mech=$('mech'),views=$('views');
 
 // The menu is independent of the ranked arrays and indices used by existing saves.
-const PICKS=['hachette','snake','circuit','pulse'];
+const PICKS=[hasGP?'grandprix':'pulse','hachette','snake','circuit'];
 const REVIVED=['gap','match','needle'];
-const ADDITIONS=['hachette','circuit','pulse'];
+const ADDITIONS=[...(hasGP?['grandprix']:[]),'hachette','circuit','pulse'];
 const FREE_IDS=[...ADDITIONS,...REVIVED,...DEFI_ORDER];
 const categories=[
  ['Réflexes','#ffad73','✦',['hachette','snake','sort','flipper','catcher','tetris','chain','gravity','landing','knife']],
  ['Logique & mémoire','#c3acff','◈',['circuit','memory','deflect','ghost_fit','prism','blind_zero']],
  ['Rythme','#76deff','∿',['pulse','time','echo','ripple_lock','balance','circle','needle']],
- ['Trajectoire','#d4ff66','◒',['curve','wire','tangent_shot','tether','bridge','brake','lead_drop','stick','helix']],
+ ['Trajectoire','#d4ff66','◒',['grandprix','curve','wire','tangent_shot','tether','bridge','brake','lead_drop','stick','helix']],
  ['Précision','#ff9fbf','◎',['gap','match','split','ribbon','stop','drop','color','stack']]
 ];
 const category=id=>categories.find(row=>row[3].includes(id))||categories[4];
 const catalogueIds=()=>[...FREE_IDS,...(window.__cl?.ORDER||[])];
 const titleOf=id=>R[id]?.label||window.__cl?.GAMES[id]?.name||'';
-const gesture=id=>({hachette:'Choisis ton côté',snake:'Évite les murs',circuit:'Relie les bornes',pulse:'Tiens le rythme',knife:'Retrouve le disque',needle:'Vise la fente',gap:'Coupe au centre',match:'Aligne les couleurs'})[id]||category(id)[0];
+const gesture=id=>({grandprix:'Double tes rivaux',hachette:'Choisis ton côté',snake:'Évite les murs',circuit:'Relie les bornes',pulse:'Tiens le rythme',knife:'Retrouve le disque',needle:'Vise la fente',gap:'Coupe au centre',match:'Aligne les couleurs'})[id]||category(id)[0];
 const prefKey='@1000_selection_v1';
 let freeID='',tab='Tous',homeScroll=0,tracker=null,activeRound=null,classicFree=false,classicLast=null;
 const today=()=>Math.floor(Date.now()/86400000);
@@ -1057,7 +1090,18 @@ function freshPrefs(){return {by:{},shelf:PICKS.slice(),switched:today()};}
 let prefs=ls.get(prefKey,null);
 if(!prefs||!prefs.by||!Array.isArray(prefs.shelf)||prefs.shelf.length!==4||new Set(prefs.shelf).size!==4||prefs.shelf.some(id=>!FREE_IDS.includes(id)))prefs=freshPrefs();
 function info(id){return prefs.by[id]??={};}
-function persistPrefs(){ls.set(prefKey,prefs);}
+// A relay and a solo race can be open at the same time. A stale tab must
+// never replace a longer race with its own shorter result.
+function persistPrefs(reset=false){
+ const saved=!reset&&ls.get(prefKey,null)?.by?.grandprix;
+ if(saved){
+  const own=prefs.by.grandprix??=saved;
+  for(const field of ['chain','chainPts','best']){
+   if(Number.isFinite(saved[field])&&saved[field]>(own[field]||0))own[field]=saved[field];
+  }
+ }
+ ls.set(prefKey,prefs);
+}
 function plus(id,k){const v=info(id);v[k]=(v[k]||0)+1;return v;}
 function optionalEvent(kind,id,tier=1,passed,err){if(qaVisit)return;
  if(location.hostname==='jeux.eviteclux.com'&&!navigator.globalPrivacyControl&&navigator.doNotTrack!=='1')
@@ -1126,6 +1170,7 @@ function replay(id,passed,tier,classic=false){
 function art(id){
  const line='<svg viewBox="0 0 110 86" aria-hidden="true" fill="none" stroke="#101323" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">';
  const motifs={
+  grandprix:'<g stroke="none"><path fill="#f3be80" d="M22 84 54 2h13l39 82z"/><path fill="#38415b" d="M7 86 53 0h8l47 86z"/><path stroke="#fff1df" stroke-dasharray="6 9" d="m27 86 29-78 24 78"/><g fill="#14152a"><rect x="30" y="34" width="12" height="19" rx="3"/><rect x="68" y="34" width="12" height="19" rx="3"/><rect x="24" y="59" width="16" height="23" rx="3"/><rect x="70" y="59" width="16" height="23" rx="3"/><path d="M38 40h34v32H38z"/></g><path fill="#d4ff00" d="m52 26 6 0 7 19 9 9-9 24H45l-9-24 10-9z"/><circle fill="#101426" cx="55" cy="45" r="7"/><path fill="#14152a" d="M32 58h46v12H32z"/><path fill="#f2ffd0" d="M43 61h24v4H43z"/><path fill="#ff4359" d="M52 72h6v4h-6z"/></g>',
   hachette:'<circle cx="74" cy="33" r="28" fill="#ffea9d" stroke="none"/><path d="M66 17v57M66 30l-18-8M66 48l18-6" stroke="#5c302d" stroke-width="13"/><path d="M64 12v60" stroke="#ca6640" stroke-width="7"/><path d="M20 70l22-33" stroke-width="9"/><path d="M20 70l22-33" stroke="#fff1d2" stroke-width="3"/><path d="M27 27l28 15-11 13-22-17z" fill="#eafffc"/><path d="M85 62l7-7m-5 15 10-1"/>',
   snake:'<path d="M18 61h26V30h40v19" stroke-width="18"/><path d="M18 61h26V30h40v19" stroke="#466334" stroke-width="10" stroke-dasharray="2 12"/><rect x="71" y="40" width="26" height="22" rx="8" fill="#fcffed"/><path d="M78 53h1m10 0h1"/><circle cx="20" cy="22" r="9" stroke-width="3" fill="#ff5669"/><path d="M20 14l4-6"/>',
   circuit:'<rect x="21" y="8" width="68" height="68" rx="16" fill="#27203c"/><path d="M15 27h39v29h42" stroke="#deff62" stroke-width="8"/><path d="M34 59V46m39-21h7" stroke="#c3acff" stroke-width="7"/><circle cx="13" cy="27" r="8" fill="white"/><circle cx="94" cy="56" r="8" fill="white"/>',
@@ -1144,7 +1189,7 @@ function drawCollection(keep=false){
  const rows=group.map(id=>{
   const [type,ink,icon]=category(id),v=info(id),label=titleOf(id);
   const badge=ADDITIONS.includes(id)?'Nouveau · ':REVIVED.includes(id)?'De retour · ':window.__cl?.ORDER.includes(id)?'Sans fin · ':'';
-  return `<li><button class="catplay" data-h="pick:${id}"><span class="catmark" aria-hidden="true" style="--ink:${ink}">${icon}</span><span><strong>${label}</strong><small>${badge}${type}</small></span></button><button class="catlove" aria-pressed="${!!v.star}" aria-label="Favori · ${label}" data-h="star:${id}">${v.star?'♥':'♡'}</button></li>`;
+  return `<li><button class="catplay" data-h="pick:${id}"><span class="catmark" aria-hidden="true" style="--ink:${ink}">${id==='grandprix'?'<svg class="gpFlag" viewBox="0 0 32 25" fill="currentColor"><path d="M2 1h3v23H2zM5 2h8v6H5zm16 0h8v6h-8zm-8 6h8v6h-8zM5 14h8v6H5zm16 0h8v6h-8z"/></svg>':icon}</span><span><strong>${label}</strong><small>${badge}${type}</small></span></button><button class="catlove" aria-pressed="${!!v.star}" aria-label="Favori · ${label}" data-h="star:${id}">${v.star?'♥':'♡'}</button></li>`;
  }).join('');
  hd.innerHTML=`<section class="catalog"><div class="cathead"><button data-h="main">Accueil</button><button data-h="profile">Mes parties</button></div>
  <h2>Choisir un jeu</h2><p>${ids.length} jeux en accès libre. Ta progression dans le Défi reste intacte.</p>
@@ -1177,7 +1222,7 @@ function handleCollection(h,b){
  else if(action==='collection'){tab='Tous';showHome('collection');}
  else if(action==='profile')showStats();
  else if(action==='reset'){b.dataset.h='confirmreset';b.textContent='Confirmer l’effacement local';}
- else if(action==='confirmreset'){prefs=freshPrefs();persistPrefs();showStats();}
+ else if(action==='confirmreset'){prefs=freshPrefs();persistPrefs(true);showStats();}
  else if(action==='cat'){tab=b.textContent;homeScroll=0;drawCollection();}
  else if(action==='star'){toggleStar(arg);homeScroll=$('home').scrollTop;drawCollection(true);}
  else if(action==='pick')playFree(arg,b.dataset.feature?'featured':'list');
@@ -1297,8 +1342,8 @@ function dailyCfg(){const k=todayKey();let h=0;for(const ch of k)h=(h*31+ch.char
 // Series commit the objective once. More play affects only this series and the local record.
 let series=null,invite=null,rollState=0;
 const playUrl='https://jeux.eviteclux.com/1000/';
-const continuous=new Set(['hachette','snake','sort','tetris']);
-const serieWord=(id,n)=>n+' '+({hachette:'rondin',snake:'pomme',sort:'objet',tetris:'pièce',circuit:'grille'}[id]||(Object.hasOwn(CL_CASE,id)?'point':'réussite'))+(n>1?'s':'');
+const continuous=new Set(['grandprix','hachette','snake','sort','tetris']);
+const serieWord=(id,n)=>id==='grandprix'?n.toLocaleString('fr-FR')+' m':n+' '+({hachette:'rondin',snake:'pomme',sort:'objet',tetris:'pièce',circuit:'grille'}[id]||(Object.hasOwn(CL_CASE,id)?'point':'réussite'))+(n>1?'s':'');
 const tierFor=v=>v<1.3?1:v<1.7?2:3;
 
 function playRandom(){
@@ -1381,6 +1426,42 @@ function saveSeries(s){
  persistPrefs();
 }
 // A continuous board stays alive after the target, with no reset of position or input.
+// Grand Prix scores metres, so update the HUD at screen speed and persist only
+// completed passes or milestones. A new best is always saved on exit.
+function raceProgress(board){
+ const s=series;
+ if(!s||s.id!=='grandprix'||s.done)return;
+ const metres=Math.floor(board.m);
+ if(s.count===metres&&!board.over)return;
+ s.count=metres;s.passes=board.passed;s.points=metres+board.passed*100;
+ if(!s.safe&&board.passed){
+  bankObjective(s,metres,0);
+  showSeries();
+ }
+ if(s.safe&&(metres>=((s.savedAt||0)+100)||s.savedAt===undefined)){
+  saveSeries(s);s.savedAt=metres;
+ }
+ const status=(s.duel?.mark?(metres>s.duel.mark?'Défi remporté':'À battre · '+serieWord(s.id,s.duel.mark)):'Dépassements');
+ const msg=status+'|'+s.passes;
+ if(s.status!==msg){
+  s.status=msg;
+  const hud=$('gpStatus');
+  if(hud)hud.textContent=s.duel?.mark?status:status+' · '+s.passes;
+ }
+}
+function raceView(){
+ const s=series,goal=s.duel?.mark||s.record;
+ if(state!=='IDLE')return '<div class="gpRecord" role="status" id="gpStatus"></div>';
+ const record=goal?(s.duel?'À battre':'Record')+' <b>'+serieWord(s.id,goal)+'</b>':'1.000 <b>•</b> COURSE';
+ return `<div class="gpRecord">${record}</div>
+  <h1 class="gpLogo">GRAND <b>PRIX</b><i>RIVIERA</i></h1>
+  <div class="gpLaunch">
+   <p class="gpTouch">Touche une voie ou glisse pour doubler.</p>
+   <p class="gpKeys">Clique sur une voie ou pilote avec ← et →.</p>
+   <button id="gpGo">${s.duel?'Relever le défi':'Prendre le départ'}<svg viewBox="0 0 23 16" aria-hidden="true"><path fill="currentColor" d="M0 0h6l6 8-6 8H0l6-8zm10 0h6l6 8-6 8h-6l6-8z"/></svg></button>
+  </div>`;
+}
+
 function stepSeries(n,goal,err,tol){
  const s=series;if(!s||s.done)return;
  s.count=n;s.points+=100+10*Math.min(20,n-1);
@@ -1417,23 +1498,23 @@ function endSeries(why,detail=''){
  if(mode==='explore')X.speed=trainingRetry(s.pace);
  if(mode==='libre')X.speed=1;
  showSeries();app.classList.remove('playing','perfect');app.classList.add('chainEnded');
- const title=titleOf(s.id),ranked=mode==='defi'||mode==='jour';
+ const title=s.id==='grandprix'?'GRAND PRIX · RIVIERA':titleOf(s.id),ranked=mode==='defi'||mode==='jour';
  const line=s.duel?(s.count>s.duel.mark?'Défi remporté !':s.count===s.duel.mark?'Égalité !':'À battre · '+serieWord(s.id,s.duel.mark)):
-  s.count>s.record?'Nouveau record !':s.safe?'Objectif atteint':'Fin de série';
+  s.count>s.record&&(s.id!=='grandprix'||s.count>=info(s.id).chain)?'Nouveau record !':s.safe?'Objectif atteint':'Fin de série';
  const whyText=why==='miss'?esc(detail):why==='pause'?'Partie interrompue':'Série terminée';
  const path=s.legacy?(s.firstScore>CH.s?'Duel remporté':'Duel')+' · '+s.firstScore+' / 1 000 · adversaire '+CH.s:mode==='defi'?'✓ Case '+s.slot+' validée · +'+s.pathGain.toLocaleString('fr-FR')+' pts au Défi · aucune vie perdue':
   mode==='jour'?'✓ Jeu '+s.slot+' validé · '+s.firstScore+' pts au défi du jour':'Record sur cet appareil · '+serieWord(s.id,info(s.id).chain||0);
  const next=mode==='defi'?'Case '+(D.k+1)+' →':mode==='jour'?(JD.res.length===JOUR_N?'Résultats du jour →':'Jeu suivant →'):s.duel?'Retenter le défi':s.safe?'Rejouer':'Réessayer';
  $('chainBox').innerHTML=`<div class="chainName">${title}</div><h2>${line}</h2>
   <div class="chainValue">${serieWord(s.id,s.count)}</div>
-  <b class="chainPts">${s.points.toLocaleString('fr-FR')} pts de série</b>
+  <b class="chainPts">${s.id==='grandprix'?(s.passes||0)+' dépassement'+(s.passes>1?'s':'')+' · '+Math.round(LS.speed)+' km/h':s.points.toLocaleString('fr-FR')+' pts de série'}</b>
   <p>${whyText}</p><p class="chainNote">${path}</p>
   <button id="freeagain" class="chainPrimary">${next}</button>
   ${s.legacy&&s.firstScore>CH.s?'<button id="rematch" class="relaySend">Proposer une revanche ↗</button>':''}
   <button id="relaySend" class="relaySend">${s.count?'Défier un ami':'Inviter un ami'} <span>↗</span></button>
   <div class="chainPair"><button id="relayCopy">Copier le lien</button><button id="relayLocal">${ranked?'WhatsApp':'Passer le téléphone'}</button></div>
   <div id="copyNote" role="status"></div>
-  <div class="chainPair subtle"><button id="chainHome">${ranked?'Accueil':'Les 40 jeux'}</button><button id="freestar">${info(s.id).star?'♥ Favori':'♡ Ajouter aux favoris'}</button></div>`;
+  <div class="chainPair subtle"><button id="chainHome">${ranked?'Accueil':'Les '+catalogueIds().length+' jeux'}</button><button id="freestar">${info(s.id).star?'♥ Favori':'♡ Ajouter aux favoris'}</button></div>`;
  $('chainCard').hidden=false;$('chainCard').scrollTop=0;
  $('freeagain').addEventListener('click',()=>{
   if(series!==s||performance.now()-resAt<320)return;
@@ -1486,6 +1567,7 @@ function relayEvent(kind,s,ok){
 }
 function relayMessage(s){
  const mark=nextRelay(s).mark,name=titleOf(s.id);
+ if(s.id==='grandprix')return 'Grand Prix Riviera · '+(mark?serieWord(s.id,mark)+' à battre. Même circuit, mêmes rivaux. Tu me dépasses ?':'Qui ira le plus loin sans accrochage ?');
  if(!mark)return name+' · Qui tiendra le plus longtemps ?';
  const lead=s.count===mark?'J’ai fait ':'Le record à battre est de ';
  return name+' · '+lead+serieWord(s.id,mark)+'. À toi de jouer !';
@@ -1621,8 +1703,14 @@ let autoT=null;
 function onTap(){
  if(series?.done||!$('chainCard').hidden)return;
  if(!$('ov').hidden||!$('home').hidden)return;
- if(state==='IDLE'){if(mode==='journey'&&META.lives<=0){showBoard('loss');return;}begin();return;}
+ if(state==='IDLE'){
+  if(mode==='journey'&&META.lives<=0){showBoard('loss');return;}
+  begin();
+  if(G.id==='grandprix'&&labG.px!=null){labG.holding=true;LABM.grandprix.down(LS,0,labG);}
+  return;
+ }
  if(state==='PREPARING'){
+  if(G.id==='grandprix'){labG.holding=true;LABM.grandprix.down(LS,0,labG);return;}
   if(G.id==='hachette'&&labG.px!=null&&LS.firstTap==null)LS.firstTap=labG.px;
   if(G.id==='snake'&&!LS.q.length)LABM.snake.down(LS,0,labG);
   return;
@@ -1758,6 +1846,7 @@ function render(){
  app.classList.toggle('casual',mode==='libre');app.classList.toggle('ready',state==='IDLE');$('freeexit').hidden=mode!=='libre';showSeries();
  app.classList.toggle('playing',state==='PREPARING'||state==='RUNNING');
  const id=G.id,res=state==='RESULT';
+ app.classList.toggle('gp',id==='grandprix');
  const err=res?curErr():0,passed=res&&err<=G.thr;
  const perfect=res&&lastRating==='PERFECT'&&passed;
  app.classList.toggle('perfect',perfect);
@@ -1782,7 +1871,12 @@ function render(){
   const won=G.score>CH.s;
   html=`<div class="vtop"><div class="rank" style="color:${passed?prim:red};font-size:30px">${passed?(perfect?'PARFAIT !':'RÉUSSI !'):'RATÉ'}</div><div class="big" style="color:${fg};font-size:60px">${G.score||0}</div><div class="diff" style="color:${mfg}">sur 1000</div><div class="rank" style="color:${won?prim:fg};font-size:16px;margin-top:14px">${won?`TU AS BATTU ${(CH.n||'TON POTE').toUpperCase()} !`:`${(CH.n||'TON POTE').toUpperCase()} MÈNE : ${CH.s}`}</div>${won?`<button class="sharebtn" id="sharebtn">ENVOIE-LUI LA REVANCHE 📲</button>`:''}</div><div class="vbot"><div class="again" style="color:${prim}">TOUCHE POUR REJOUER</div><button class="sharebtn" id="playmain" style="background:transparent;color:${fg};border:1px solid ${mfg};box-shadow:none;font-size:13px">▶ LE JEU COMPLET : ${catalogueIds().length} JEUX</button></div>`;
  }else{html='';}
+ if(id==='grandprix')html=raceView();
  views.innerHTML=html;
+ if(id==='grandprix'){
+  $('gpGo')?.addEventListener('click',()=>{if(state==='IDLE')begin();});
+  return;
+ }
  if(state==='IDLE'&&mode==='libre'){
   const cta=views.querySelector('.again.go');
   if(cta){
@@ -1836,7 +1930,7 @@ const ACT={
 };
 const TOPLINK='color:#fff;border:1px solid var(--muted);border-radius:999px;padding:11px 12px;font-weight:900;font-size:12px;letter-spacing:1px;white-space:nowrap;text-decoration:none;flex:1;max-width:200px;text-align:center';
 function showHome(v){stopWatching();leaveAttempt();pDown=false;labG.holding=false;closeOv();clearTimeout(prepT);clearTimeout(runT);clearTimeout(autoT);resetSeries();invite=null;state='IDLE';if(MUS)MUS.stop();bgTheme('home',.6);
- $('freeexit').hidden=true;app.classList.remove('perfect','casual','playing');
+ $('freeexit').hidden=true;app.classList.remove('perfect','casual','playing','gp');
  if(v==='collection'||v==='collectionBack'){drawCollection(v==='collectionBack');return;}
  const dc=META.dcase||0,nu=META.unl.length,cl=window.__cl,jd=dayNum(),jj=META.jour&&META.jour.d===jd?META.jour:null,jst=jStreak();
  const top=`<div style="display:flex;gap:8px;justify-content:center;margin-bottom:16px"><a href="../?src=1000" style="${TOPLINK}">← ACCUEIL</a><a href="../arcade/?src=1000" style="${TOPLINK};color:#ff8a5c;border:2px solid #ff8a5c">🕹️ MILLE ARCADE →</a></div>`;
@@ -1909,6 +2003,11 @@ document.addEventListener('keydown',e=>{if(e.repeat||e.target.tagName==='INPUT'|
  if(!$('chainCard').hidden){if(e.key==='Enter'&&e.target.tagName!=='BUTTON'){e.preventDefault();$('freeagain')?.click();}return;}
  if(mode==='libre'&&e.key==='Escape'){collectionBack();return;}
  if(mode==='libre'&&state==='RESULT'&&e.key==='Enter'&&e.target.tagName!=='BUTTON'){e.preventDefault();$('freeagain')?.click();return;}
+ if(G?.id==='grandprix'&&['ArrowLeft','ArrowRight'].includes(e.key)){
+  e.preventDefault();if(state==='IDLE')begin();
+  if(state==='PREPARING'||state==='RUNNING')LABM.grandprix.steer(LS,e.key==='ArrowLeft'?-1:1);
+  return;
+ }
  if(G?.id==='circuit'&&state==='RUNNING'&&e.key.startsWith('Arrow')){
   e.preventDefault();const n=LS.n,f=LS.focus;
   const delta={ArrowLeft:f%n?-1:0,ArrowRight:f%n===n-1?0:1,ArrowUp:-n,ArrowDown:n}[e.key]||0;
@@ -1922,18 +2021,27 @@ document.addEventListener('keydown',e=>{if(e.repeat||e.target.tagName==='INPUT'|
  if(e.key===' '||e.key==='Enter'){if(e.target.tagName==='BUTTON'&&!e.target.hidden)return;e.preventDefault();labG.px=labG.py=null;pDown=true;onTap();}});
 document.addEventListener('visibilitychange',()=>{
  if(!document.hidden)return;pDown=false;labG.holding=false;
- if(series?.safe&&!series.done){endSeries('pause');return;}
+ if((series?.safe||(series?.id==='grandprix'&&series.count))&&!series.done){endSeries('pause');return;}
  leaveAttempt();
  if(state==='RUNNING'||state==='PREPARING'){clearTimeout(prepT);clearTimeout(runT);setState('IDLE');}
 });
 
 // promo bar height -> push content down
 function layout(){const h=$('promo').offsetHeight;$('surface').style.setProperty('--pt',h+'px');}
-window.addEventListener('resize',layout);
+window.addEventListener('resize',()=>{
+ layout();
+ if(G?.id!=='grandprix'||!$('home').hidden||!M.cv)return;
+ const r=mech.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);
+ labG.W=r.width;labG.H=r.height;M.cv.width=Math.max(1,r.width*d);M.cv.height=Math.max(1,r.height*d);
+ M.cx.setTransform(d,0,0,d,0,0);LS.scene=null;
+});
 
 let labLast=performance.now();
 function frame(now){const ldt=Math.min(.05,(now-labLast)/1000);labLast=now;
- if(G&&G.lab&&LS){if(state==='RUNNING'){const t=now-startAt,sub=4;for(let i=0;i<sub&&state==='RUNNING';i++)LABM[G.id].update(LS,t-(sub-1-i)*ldt*1000/sub,ldt/sub,labG);if(state==='RUNNING')LS._t=t;}
+ if(G&&G.lab&&LS){
+  if(G.id==='grandprix'&&(!$('home').hidden||document.hidden||state==='RESULT'||(state==='IDLE'&&LS.scene&&LS.renderedIdle))){requestAnimationFrame(frame);return;}
+  if(G.id==='grandprix')LS.renderedIdle=state==='IDLE';
+  if(state==='RUNNING'){const t=now-startAt,sub=4;for(let i=0;i<sub&&state==='RUNNING';i++)LABM[G.id].update(LS,t-(sub-1-i)*ldt*1000/sub,ldt/sub,labG);if(state==='RUNNING')LS._t=t;}
   else if(state==='RESULT'&&(G.id==='ribbon'||G.id==='split'))LABM[G.id].update(LS,LS._t||0,ldt,labG);
   drawMech(now);requestAnimationFrame(frame);return;}
  if(G&&(state==='RUNNING'||state==='PREPARING'||(state==='RESULT'&&(G.id==='lead_drop'||showLabel))))drawMech(now);requestAnimationFrame(frame);}
@@ -1996,14 +2104,18 @@ let opened=false;
 layout();setNav();newRound();requestAnimationFrame(frame);if(!pendingRelay)claimRefs();if(mode!=='challenge'){const go=new URLSearchParams(location.search).get('go');if(JF||LGQ||go==='jour')jourStart();else if(go==='defi'){defiStart();clearTimeout(autoT);}else if(!pendingRelay)showHome();else if(relayParse(incomingCode)){opened=true;openRelay(incomingCode);}else app.style.visibility='hidden';}
 visitSource();
 window.__k={classicShareState,sendRelay,relayEvent,classicBegan,classicEnded,classicExit,META,saveMeta,tone,buzz,ev,SB,sbRpc,PID:()=>PID,toast,showHome,music:id=>{if(MUS){if(id)MUS.play('classic_'+id);else MUS.stop();}}};
-window.addEventListener('pagehide',leaveAttempt);
+window.addEventListener('pagehide',()=>{
+ if(series?.id==='grandprix'&&!series.done&&series.count)saveSeries(series);
+ leaveAttempt();
+});
 window.addEventListener('DOMContentLoaded',()=>{
  const q=new URLSearchParams(location.search),id=q.get('jeu');
  if(mode==='challenge'||JF||LGQ||q.get('go')==='jour'||q.get('go')==='defi'||!$('ov').hidden)return;
  app.style.visibility='';if(opened)return;
  if(openRelay(q.get('relais')))return;
  if(pendingRelay)showHome();
- if(id&&catalogueIds().includes(id))playFree(id,'link');
+ if(id==='f1'&&hasGP)playFree('grandprix','link');
+ else if(id&&catalogueIds().includes(id))playFree(id,'link');
  else if(q.get('go')==='jeux')showHome('collection');
 });
 })();

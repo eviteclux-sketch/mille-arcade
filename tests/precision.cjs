@@ -87,7 +87,7 @@ function showAll(){
  const g=boot();g.choose('collection');
  const menu=g.get('home').innerHTML;
  const ids=[...menu.matchAll(/data-h="pick:([a-z0-9_]+)"/g)].map(m=>m[1]);
- assert.equal(new Set(ids).size,40);assert.equal(ids.length,40);assert.equal(g.api.GAME_IDS.length,29);
+ assert.equal(new Set(ids).size,41);assert.equal(ids.length,41);assert.equal(g.api.GAME_IDS.length,29);
  for(const id of ids){
   process.stdout.write(id+" ");
   const game=boot('?jeu='+id);
@@ -107,7 +107,7 @@ function showAll(){
   assert.equal(before,JSON.stringify([p.J,p.META.dcase,p.META.lives,p.META.unl,p.META.pb]),id);
   assert(!log.some(r=>['play','classic_over','classic_start','stage'].includes(r.kind)),id+' must not submit ranked results');
  }
- console.log('40/40 free games launched, basic input, exit, ranked data preserved');
+ console.log('41/41 free games launched, basic input, exit, ranked data preserved');
 }
 showAll();
 function paths(){
@@ -412,3 +412,86 @@ function landingTests(){
  console.log('Both entry pages send only expected campaign information to the correct game');
 }
 landingTests();
+
+// Grand Prix is outside the ranked arrays. Use the actual simulated clocks,
+// pointer events and keyboard, never a shortcut that moves the cars for us.
+async function raceTests(){
+ const shot=g=>JSON.stringify(g.p.LS.cars.map(c=>[c.at,c.lane,c.color]));
+ const plan='?relais=grandprix.7bois.1000.1350.1&src=qa_gp';
+ let start;
+ for(const [w,h] of [[320,568],[360,740],[390,844],[480,936]]){
+  const g=boot(plan,w,h);
+  g.win.emit('DOMContentLoaded');
+  assert.equal(g.p.G.id,'grandprix');assert.equal(g.api.chain.duel.mark,1350);
+  assert.match(g.get('views').innerHTML,/Relever le défi/);
+  if(!start)start=shot(g);else assert.equal(shot(g),start);
+  g.get('gpGo').emit('click');ready(g);
+  assert.equal(shot(g),start);
+  const a=g.p.LS, stages=new Set();
+  g.key('ArrowRight');assert.equal(a.lane,1);
+  g.point('down',w*.45);g.point('move',w*.12);g.point('up',w*.12);
+  assert.equal(a.lane,-1);g.win.emit('resize');assert.equal(a,g.p.LS);
+  // Pick a safe lane once the previous pack has been passed.
+  for(let i=0;i<630&&a.m<1550;i++){
+   assert.equal(g.p.state,'RUNNING','contact at '+a.m);
+   const pack=a.cars.filter(c=>!c.passed);
+   const next=pack[0].at, lanes=pack.filter(c=>c.at===next).map(c=>c.lane);
+   assert(lanes.length<=2);assert.equal(new Set(lanes).size,lanes.length);
+   if(lanes.includes(a.lane)&&next-a.m<60){
+    const target=[-1,0,1].find(v=>!lanes.includes(v));
+    g.tap(w*(.5+target*.333),h*.91);
+   }
+   stages.add(a.level);g.advance(80);
+  }
+  assert(a.m>1549&&a.passed>10);
+  assert.deepEqual([...stages],[1,2,3,4,5]);assert.equal(a.speed,250);
+  assert.equal(g.api.chain.count,Math.floor(a.m));
+  assert.equal(g.p.state,'RUNNING');assert(g.api.chain.safe);
+  assert.equal(g.p.META.dcase,0);
+  // Hit a rival on purpose. The final distance, best, replay and share
+  // must all refer to the same race and number of metres.
+  const obstacle=a.cars.find(c=>!c.passed);
+  g.tap(w*(.5+obstacle.lane*.333),h*.92);g.advance(2400);
+  assert.equal(g.p.state,'RESULT');assert(a.over);
+  const run=g.api.chain;assert(run.done);
+  assert.equal(run.count,Math.floor(a.m));assert(run.count>1350);
+  assert.match(g.get('chainBox').innerHTML,/Défi remporté/);
+  assert.match(g.get('chainBox').innerHTML,/dépassements/);
+  assert.equal(JSON.parse(g.store.get('@1000_selection_v1')).by.grandprix.chain,run.count);
+  let link;
+  g.win.navigator.share=async s=>{link=s;};await g.api.sendRelay(run);
+  assert(link.text.includes('m à battre'));assert.equal(link.url,g.api.relayLink(run));
+  assert.equal(new URL(link.url).searchParams.get('relais'),'grandprix.7bois.1000.'+run.count+'.2');
+  g.get('relayLocal').emit('click');
+  assert.equal(g.api.chain.duel.mark,run.count);assert.equal(shot(g),start);
+  assert.equal(g.p.state,'IDLE');assert(!g.log.length);
+  g.key('ArrowRight');ready(g);assert.equal(g.p.LS.lane,1);g.advance(1100);
+  g.doc.hidden=true;g.doc.emit('visibilitychange');assert(g.api.chain.done);
+  g.doc.hidden=false;g.get('chainHome').emit('click');
+  assert(!g.get('home').hidden);assert(g.get('home').innerHTML.includes('pick:grandprix'));
+ }
+ const store=new Map(), stale=boot('?jeu=grandprix',360,740,store);
+ stale.win.emit('DOMContentLoaded');
+ const g=boot('?jeu=f1',390,844,store);g.win.emit('DOMContentLoaded');
+ assert.equal(g.p.G.id,'grandprix');g.get('gpGo').emit('click');ready(g);
+ g.advance(4600);assert.equal(g.p.state,'RESULT');assert(!g.api.chain.safe);
+ assert(g.api.chain.count>=99&&g.api.chain.count<=101);assert.equal(g.api.chain.passes,0);
+ g.get('freeagain').emit('click');ready(g);assert.equal(g.api.chain.count,0);
+ g.tap(45,590);g.advance(4100);
+ assert(g.api.chain.safe);assert(g.p.LS.passed>=1);
+ g.get('chainNext').emit('click');assert(g.api.chain.done);
+ assert.equal(g.log.filter(e=>e.kind==='sel_end').length,2);
+ const record=g.api.chain.count;
+ stale.tap(180);ready(stale);stale.advance(4000);
+ assert(stale.api.chain.count<record);
+ assert.equal(JSON.parse(store.get('@1000_selection_v1')).by.grandprix.chain,record);
+ assert(!stale.get('chainBox').innerHTML.includes('Nouveau record'));
+ assert.equal(stale.api.chain.count,99);
+ g.get('chainHome').emit('click');g.choose('pick:grandprix');assert.equal(g.p.G.id,'grandprix');
+ g.get('freeexit').emit('click');g.choose('pick:snake');assert.equal(g.p.G.id,'snake');
+ assert(!g.get('app').classList.contains('gp'));
+ g.get('freeexit').emit('click');g.choose('profile');g.choose('confirmreset');
+ assert(!JSON.parse(store.get('@1000_selection_v1')).by.grandprix);
+ console.log('Grand Prix: 4 sizes past 1550 m, 5 speeds, tap, drag, keyboard, replay, duel and record OK');
+}
+raceTests().catch(e=>{console.error(e);process.exitCode=1;});
