@@ -124,7 +124,7 @@ helix:{name:'SPIRALE',icon:'◎',hint:'GLISSE POUR TOURNER LA TOUR',tip:'Glisse 
 const ORDER=['helix','color','knife','stack','stick'];
 
 // ---------------- runner ----------------
-let root,cv,cx,S=null,id=null,raf=0,last=0,deadAt=0,pd=false,lastX=null;
+let casual=false,root,cv,cx,S=null,id=null,raf=0,last=0,deadAt=0,pd=false,lastX=null;
 function el(){if(root)return;root=document.createElement('div');root.id='cl';root.hidden=true;
  root.style.cssText='position:absolute;inset:0;z-index:95;background:#070709;touch-action:none;user-select:none;-webkit-user-select:none';
  root.innerHTML='<canvas id="clc" style="position:absolute;inset:0;width:100%;height:100%"></canvas>'+
@@ -141,14 +141,21 @@ function el(){if(root)return;root=document.createElement('div');root.id='cl';roo
  document.addEventListener('keyup',e=>{if(root.hidden)return;if(e.key===' '||e.key==='Enter')up();});
  window.addEventListener('resize',()=>{if(!root.hidden)fit();});}
 function fit(){const r=root.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);cv.width=r.width*d;cv.height=r.height*d;cx.setTransform(d,0,0,d,0,0);return r;}
-function best(){const b=K.META.cbest||{};return b[id]||0;}
+function best(){if(casual)return (K.META.freeBest||{})[id]||0;const b=K.META.cbest||{};return b[id]||0;}
 function start(){const r=fit();S={W:r.width,H:r.height,score:0,combo:0,dead:false,started:!GAMES[id].drag,pops:[],flash:0,shake:0,t:0,
- pop(m,c){this.pops.push({m,c,t:0});},die(m){if(this.dead)return;this.dead=true;this.why=m;deadAt=performance.now();K.tone(140,.25,'sawtooth',.08);K.buzz([60,40,60]);this.shake=8;setTimeout(over,550);}};
- GAMES[id].init(S);$('cld').hidden=true;K.ev('classic_start',{game:id});}
+ pop(m,c){this.pops.push({m,c,t:0});},die(m){if(this.dead)return;this.dead=true;this.why=m;deadAt=performance.now();K.tone(140,.25,'sawtooth',.08);K.buzz([60,40,60]);this.shake=8;setTimeout(()=>{if(S===this&&this.dead&&!root.hidden)over();},550);}};
+ GAMES[id].init(S);$('cld').hidden=true;if(casual)K.classicBegan(id);else K.ev('classic_start',{game:id});}
 const $=i=>document.getElementById(i);
 function press(px,py){if(!S)return;if(S.dead){if(performance.now()-deadAt>700&&!$('cld').contains(document.activeElement))start();return;}
  if(GAMES[id].drag){S.started=true;return;}GAMES[id].down(S,px,py);}
-function over(){const sc=S.score,prev=best(),rec=sc>prev;if(rec){K.META.cbest=Object.assign({},K.META.cbest,{[id]:sc});K.saveMeta();}
+function over(){const sc=S.score,prev=best(),rec=sc>prev;
+ if(casual){
+  K.classicEnded(id,sc);
+  if(rec){K.META.freeBest=Object.assign({},K.META.freeBest,{[id]:sc});K.saveMeta();}
+  const card=$('cld');card.innerHTML=`<b style="color:#d4ff00">JEU LIBRE · ${GAMES[id].name}</b><div style="font-size:38px;font-weight:900;margin:8px 0">${sc}</div>Record local · ${Math.max(prev,sc)}<button id="clagain" style="display:block;width:100%;margin-top:15px;padding:14px;background:#d4ff00;color:#111;border-radius:14px;font-weight:900">REJOUER</button>`;
+  card.hidden=false;$('clagain').addEventListener('click',start);return;
+ }
+ if(rec){K.META.cbest=Object.assign({},K.META.cbest,{[id]:sc});K.saveMeta();}
  K.ev('classic_over',{game:id,err:sc});
  const send=()=>{if(sc<=0)return;try{fetch(K.SB.url+'/rest/v1/precision_runs',{method:'POST',headers:{apikey:K.SB.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({player:K.PID(),pseudo:K.META.name||null,score:Math.min(200000,sc),stage:0,game:id}),keepalive:true}).catch(()=>{});}catch(e){}};
  if(rec)send();
@@ -178,8 +185,8 @@ function loop(now){if(root.hidden)return;const dt=Math.min(1/30,(now-last)/1000|
    const words=GAMES[id].tip.split(' ');let line='',yy=S.H*.93+20;for(const w of words){if(x.measureText(line+w).width>S.W-40){x.fillText(line,S.W/2,yy);yy+=16;line='';}line+=w+' ';}x.fillText(line,S.W/2,yy);}}
  raf=requestAnimationFrame(loop);}
 let TH=null; // 3D background theme of the open classic
-function open(g){el();id=g;TH=window.AMB?window.AMB.bg.theme('classic_'+g,1):null;if(K.music)K.music(g);root.hidden=false;start();cancelAnimationFrame(raf);last=performance.now();raf=requestAnimationFrame(loop);}
-function close(){root.hidden=true;cancelAnimationFrame(raf);S=null;K.showHome('train');}
+function open(g,free=false){casual=free;pd=false;el();id=g;TH=window.AMB?window.AMB.bg.theme('classic_'+g,1):null;if(K.music)K.music(g);root.hidden=false;start();cancelAnimationFrame(raf);last=performance.now();raf=requestAnimationFrame(loop);}
+function close(){root.hidden=true;cancelAnimationFrame(raf);S=null;pd=false;if(K.classicExit)K.classicExit();else K.showHome('train');casual=false;}
 window.__cl={open,close,GAMES,ORDER,get S(){return S},best:g=>((K.META.cbest||{})[g]||0)};
 const hm=document.getElementById('home'),ov=document.getElementById('ov');if(hm&&!hm.hidden&&(!ov||ov.hidden))K.showHome();  // never close a card that is open (e.g. the daily result)
 })();
