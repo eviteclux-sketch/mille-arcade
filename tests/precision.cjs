@@ -206,7 +206,9 @@ function ready(g){
 }
 function seriesTests(){
  const g=boot('?go=defi'),{api,p,get,advance,doc}=g;
- assert.equal(api.caseSpeed(4),1.3);assert.equal(api.caseSpeed(27),3);assert.equal(api.trainLvl(3),7);
+ assert.equal(api.caseSpeed(4),1.15); // Previous third case, now the fifth.
+ assert.equal(api.caseSpeed(8),1.3);assert(api.caseSpeed(53)<3);assert.equal(api.caseSpeed(54),3);
+ assert.equal(api.trainLvl(1.35),3);assert.equal(api.trainLvl(1.7),5);assert.equal(api.trainLvl(3),7);
  g.tap();ready(g);
  const first=p.G.targetMs;
  p.tapAfter(first);
@@ -255,6 +257,63 @@ function seriesTests(){
  console.log('23 precise rounds, same board, next case, daily, 310 chops and 48 sorts: OK');
 }
 seriesTests();
+function gradualDifficulty(){
+ const expected=[1,1.175,1.35,1.525,1.7];
+ function cross(g){
+  const clock=g.p.LS.T*1000;
+  g.advance(Math.round((1-Math.SQRT1_2)*clock));g.tap();
+  for(let i=0;i<160&&g.p.state==='RUNNING';i++)g.advance(16);
+  assert.equal(g.p.state,'PREPARING','crossing should start the next flight');
+ }
+ for(const w of [320,360,390,480]){
+  const g=boot('?jeu=gravity',w,740);g.win.emit('DOMContentLoaded');g.tap();
+  let prev=Infinity;
+  for(let i=0;i<5;i++){
+   ready(g);const s=g.p.LS;
+   assert.equal(g.api.chain.pace,expected[i]);
+   assert.equal(s.h,120-i*10);
+   assert.equal(s.vx,[150,211.5,283.5,358.375,403][i]);
+   assert.equal(g.p.G.tier,[1,1,2,2,3][i]);
+   if(i)assert.equal(g.get('chainGoal').textContent,'Vitesse '+(i+1)+' / 5');
+   // Count valid whole-millisecond taps through the actual trajectory and floor bounds.
+   let windowMs=0;
+   for(let ms=1;ms<1000*s.T;ms++){
+    const trial={G:s.G,t1:ms/1000};
+    if(s.G*trial.t1**2<=112&&Math.abs(g.api.LABM.gravity.yAt(trial,s.T))<=s.tol)windowMs++;
+   }
+   assert(windowMs>0&&windowMs<prev);prev=windowMs;
+   if(w===360&&i===2)assert(windowMs>=60);
+   if(w===360&&i===4)assert.equal(windowMs,24);
+   cross(g);
+  }
+  ready(g);assert.equal(g.p.LS.vx,403);assert.equal(g.api.chain.count,5);
+  g.advance(2500);assert(g.api.chain.done);
+  const friend=boot(new URL(g.api.relayLink(g.api.chain)).search,w,740);
+  friend.win.emit('DOMContentLoaded');friend.tap();
+  for(let i=0;i<5;i++){
+   ready(friend);assert.equal(friend.api.chain.pace,expected[i]);cross(friend);
+  }
+ }
+ const path=boot();const k=path.api.DEFI_ORDER.indexOf('gravity');
+ path.p.META.dcase=k;path.api.defiStart();ready(path);
+ assert.equal(path.p.LS.vx,150);
+ for(let i=0;i<4;i++){cross(path);ready(path);}
+ assert.equal(path.p.LS.vx,403);assert.equal(path.api.run.k,k+1);
+ path.advance(2500);assert.equal(path.api.run.lives,3);assert.equal(path.api.run.wins,1);
+ const tr=boot();tr.p.META.unl.push('gravity');tr.choose('g'+tr.api.GAME_IDS.indexOf('gravity'));
+ tr.tap();ready(tr);
+ for(let i=0;i<3;i++){cross(tr);ready(tr);}
+ tr.advance(2500);assert.equal(tr.p.META.tbest7.gravity,3);
+ tr.get('freeagain').emit('click');ready(tr);assert.equal(tr.p.LS.vx,283.5);
+ const other=boot('?jeu=circle');other.win.emit('DOMContentLoaded');other.tap();
+ for(let i=0;i<5;i++){
+  ready(other);assert.equal(other.api.chain.pace,expected[i]);
+  assert.equal(other.p.G.targetMs,Math.round(1250/expected[i]));
+  other.p.tapAfter(other.p.G.targetMs);
+ }
+ console.log('Gravity: 5 flights on 4 screen widths, replay, training, case 27 and shared timing OK');
+}
+gradualDifficulty();
 async function relayTests(){
  const challenge='?relais=hachette.7bois.1000.7.0&utm_source=facebook&utm_campaign=bois&utm_content=one';
  const a=boot(challenge),b=boot(challenge,360,720);

@@ -489,7 +489,7 @@ const freeGames=[
    if(series){
     stepSeries(s.hits,s.n,Math.max(0,100*(t/s.limit-.22)),100);
     if(s.hits>=s.n){
-     s.span=Math.max(510,1620-85*(s.hits-s.n))/Math.min(series.base,1.5);
+     s.span=Math.max(510,1620-85*PACE_RATE*(s.hits-s.n))/Math.min(series.base,1.5);
      s.deadline=t+s.span;
     }
     while(s.sides.length<s.hits+5){
@@ -686,7 +686,13 @@ const MECH=[...freeGames,
   x.fillStyle='#5ce1ff';s.drops.forEach(d=>{const yy=top-40+d.y;if(yy<top+gh-lh)x.fillRect(cx-2,yy,4,8);});
   x.fillStyle='#3a3a44';x.fillRect(cx-14,top-48,28,10);}},
 {id:'gravity',name:'GRAVITY SEAM',icon:'⇅',rule:'Le point tombe. Tape une fois pour inverser la gravité et passer par la fente.',hint:'UN SEUL TAP : INVERSE LA GRAVITÉ',
- init(L,sp,g){const x0=40,xw=g.W-60,vx=[150,210,260][L]*sp,T=(xw-x0)/vx,D=[60,80,100][L],u=1-Math.SQRT1_2,G=D/((u*T)**2),h=[120,100,80][L];return{L,x0,xw,vx,T,G,h,tol:h/2-6,t1:null,trail:[],done:false};},
+ init(L,sp,g){
+  // Half steps in series move both the flight curve and the opening gradually.
+  // Integer stages still reproduce the original three boards and legacy duels.
+  const x0=40,xw=g.W-60,vx=(150+60*Math.min(1,L)+50*Math.max(0,L-1))*sp;
+  const T=(xw-x0)/vx,D=60+20*L,u=1-Math.SQRT1_2,G=D/((u*T)**2),h=120-20*L;
+  return{L,x0,xw,vx,T,G,h,tol:h/2-6,t1:null,trail:[],done:false};
+ },
  down(s,t){if(s.t1==null&&t>0)s.t1=t/1000;},
  yAt(s,tt){const G=s.G;if(s.t1==null||tt<=s.t1)return G*tt*tt/2;const t1=s.t1,d=tt-t1;return G*t1*t1/2+G*t1*d-G*d*d/2;},
  update(s,t,dt,g){if(s.done)return;const tt=Math.max(0,t/1000),x=s.x0+s.vx*tt,y=this.yAt(s,tt);s.x=x;s.y=y;s.trail.push([x,y]);
@@ -759,7 +765,7 @@ const MECH=[...freeGames,
    const avg=s.rts.slice(-s.n).reduce((a,b)=>a+b,0)/Math.min(s.i,s.n);
    stepSeries(s.i,s.n,avg,s.tol);
    s.items.push(playRandom()<.5?'b':'r');
-   if(s.i>=s.n)s.win=Math.max(365,s.win*.925);
+   if(s.i>=s.n)s.win=Math.max(365,s.win*.925**PACE_RATE);
    s.fly=s.fly.slice(-3);s.rts=s.rts.slice(-s.n);s.shownAt=t+170;return;
   }
   if(s.i>=s.n){s.done=true;const avg=s.rts.reduce((a,b)=>a+b,0)/s.n;g.finish({err:avg,tol:s.tol,unit:'MS',detail:`${s.n} BIEN TRIÉS · ${Math.round(avg)} MS EN MOYENNE`});return;}
@@ -921,7 +927,7 @@ const MECH=[...freeGames,
   s.ate++;SND.flash();buzz(12);
   if(series){
    stepSeries(s.ate,s.need,Math.min(9.5,Math.max(0,s.moves-s.opt)*.3),s.tol);
-   if(s.ate>=s.need)s.step=Math.max(108,s.step*.92);
+   if(s.ate>=s.need)s.step=Math.max(108,s.step*.92**PACE_RATE);
    if(s.body.length>48)s.body.pop();
    this.apple(s,false);return;
   }
@@ -960,7 +966,7 @@ const MECH=[...freeGames,
   if(s.flash>0){s.flash-=dt;if(s.flash<=0){s.flash=0;s.rows.forEach(y=>s.grid[y].fill(0));s.rows=null;s.done++;
     if(series){
      stepSeries(s.done,s.n,Math.min(s.tol,Math.max(...s.errs)),s.tol);
-     if(s.done>=s.n){s.v=Math.min(8.5,s.v*1.12);if(s.done>s.n+1)s.ghost=false;}
+     if(s.done>=s.n){s.v=Math.min(8.5,s.v*1.12**PACE_RATE);if((s.done-s.n)*PACE_RATE>=2)s.ghost=false;}
      s.errs=s.errs.slice(-s.n);this.next(s);return;
     }
     if(s.done>=s.n){s.over=true;s.p=null;const e=Math.max(...s.errs);g.finish({err:e,tol:s.tol,unit:'PX',detail:`${s.n} PIÈCES CASÉES !`});return;}this.next(s);}return;}
@@ -997,7 +1003,11 @@ const DEFI_ORDER=['circle','stop','snake','ripple_lock','ghost_fit','chain','tim
 GAME_IDS.forEach(id=>{if(!DEFI_ORDER.includes(id))DEFI_ORDER.push(id);});
 const CL_CASE={helix:0,color:6,knife:12,stack:18,stick:24}; // classics open when the Défi reaches this case
 const caseGame=k=>DEFI_ORDER[k%DEFI_ORDER.length];
-const caseSpeed=k=>Math.min(3,1+.075*k);
+// Two successes per previous speed step. Starting difficulties, goals and caps stay intact.
+const PACE_RATE=.5,ROUND_STEP=.35*PACE_RATE;
+const caseSpeed=k=>Math.min(3,1+.075*PACE_RATE*k);
+const seriesSpeed=(base,wave)=>Math.min(3,Math.round((base+ROUND_STEP*wave)*1000)/1000);
+const trainingRetry=sp=>Math.max(1,seriesSpeed(sp,-1));
 const caseOf=id=>{const n=DEFI_ORDER.length,dc=META.dcase||0;let k=DEFI_ORDER.indexOf(id);while(k<dc)k+=n;return k+1;}; // next case (1-based) where this game comes back in the parcours
 const speedName=sp=>sp<1.15?'LENTE':sp<1.3?'NORMALE':sp<1.5?'RAPIDE':sp<1.7?'TRÈS RAPIDE':sp<2.2?'EXTRÊME':'LÉGENDE';
 const esc=x=>String(x==null?'':x).replace(/[<>&"]/g,'');
@@ -1005,10 +1015,16 @@ const AD_LIFE=null; // platform builds plug a rewarded video here: AD_LIFE(onRew
 let D=null;
 // ENTRAÎNEMENT: every success speeds the game up a notch, a miss slows it down a little; the best level is kept per game
 let X={speed:1,wins:0,rec:false};
-const trainLvl=sp=>1+Math.min(6,Math.round((sp-1)/.35));
+const trainLvl=sp=>1+Math.min(6,Math.max(0,Math.round((sp-1)/ROUND_STEP)));
 function trainStart(){X={speed:1,wins:0,rec:false};}
 
-function defiSet(){const id=caseGame(D.k);D.idx=GAME_IDS.indexOf(id);D.slow=Math.min(3,META.dfail||0);D.speed=Math.max(.7,caseSpeed(D.k)*Math.pow(.85,D.slow));D.fresh=!META.unl.includes(id);}
+function defiSet(){
+ const id=caseGame(D.k);
+ D.idx=GAME_IDS.indexOf(id);D.slow=Math.min(3,META.dfail||0);
+ // Gravity first appears at case 27. Let the player learn the timing before it accelerates.
+ const start=id==='gravity'&&D.k<DEFI_ORDER.length?1:caseSpeed(D.k);
+ D.speed=Math.max(.7,start*Math.pow(.85,D.slow));D.fresh=!META.unl.includes(id);
+}
 function defiRival(){const b=D&&D.board;if(!b)return '';const me=META.name||'';const up=b.filter(r=>r.score>D.score&&!(me&&r.pseudo===me));
  if(!b.length)return '🏆 Personne au classement : sois le premier champion !';
  if(!up.length)return D.score>0?'👑 Tu passes devant tous les champions !':'';
@@ -1302,10 +1318,13 @@ function makeSeries(){
 }
 function setPattern(s){
  resetPattern(s);
- const sp=s.pace=Math.min(3,s.base+.35*s.wave),t=tierFor(sp),id=s.id;
+ const sp=s.pace=seriesSpeed(s.base,s.wave),t=tierFor(sp),id=s.id;
  const step=Math.max(CMIN,Math.round(counterStepForDifficulty(t,0)/Math.min(1.6,sp)));
  G={id,idx:G.idx,tier:t,targetMs:id==='time'?encodeCounterTarget(1+Math.floor(playRandom()*CD),step):Math.max(390,Math.round(1250/sp)),thr:id==='time'?step/2:strictThr(id,t)};
- if(LAB_IDS.has(id)){G.lab=true;G.L=t-1;G.sp=Math.min(1.55,sp);}
+ if(LAB_IDS.has(id)){
+  G.lab=true;G.sp=Math.min(1.55,sp);
+  G.L=id==='gravity'?Math.max(0,Math.min(2,Math.round((sp-1)*1000)/350)):t-1;
+ }
  if(!s.wave)s.first=t;
 }
 function showSeries(){
@@ -1316,7 +1335,8 @@ function showSeries(){
  $('chainTop').textContent='✓ '+secured;
  $('chainNow').textContent=serieWord(s.id,s.count)+' · '+s.points.toLocaleString('fr-FR')+' pts';
  $('chainNext').textContent=mode==='defi'?'Case '+(D.k+1)+' →':mode==='jour'?(JD.res.length>=JOUR_N?'Bilan →':'Suite →'):'Terminer';
- $('chainGoal').textContent=s.duel?(s.count>s.duel.mark?'Record battu !':'À battre · '+s.duel.mark):'Continue tant que tu réussis';
+ $('chainGoal').textContent=s.duel?(s.count>s.duel.mark?'Record battu !':'À battre · '+s.duel.mark):
+  s.id==='gravity'?'Vitesse '+(1+Math.round(2*G.L))+' / 5':'Continue tant que tu réussis';
 }
 function resetSeries(){
  series=null;showSeries();$('chainCard').hidden=true;app.classList.remove('chainEnded');
@@ -1354,7 +1374,7 @@ function saveSeries(s){
  const v=info(s.id);
  if(s.count>(v.chain||0))v.chain=s.count;
  if(s.points>(v.chainPts||0))v.chainPts=s.points;
- if(mode==='explore'){
+ if(mode==='explore'&&!s.done){
   const n=trainLvl(s.pace);META.tbest7=META.tbest7||{};
   if(n>(META.tbest7[s.id]||0)){META.tbest7[s.id]=n;saveMeta();}
  }
@@ -1368,7 +1388,7 @@ function stepSeries(n,goal,err,tol){
   const sc=scoreOf(err,tol);s.points=Math.max(sc,s.points);
   bankObjective(s,sc,err);SND.success();buzz(24);
  }
- s.pace=Math.min(3,s.base+Math.max(0,n-goal)*.12);
+ s.pace=Math.min(3,s.base+Math.max(0,n-goal)*.12*PACE_RATE);
  if(s.safe){saveSeries(s);showSeries();}
 }
 function seriesRound(passed,err){
@@ -1394,7 +1414,7 @@ function endSeries(why,detail=''){
  if(!s.safe&&mode==='libre'&&activeRound)finishAttempt(s.id,false,0);
  optionalEvent(why==='miss'?'series_end':'series_stop',s.id,s.first,s.safe,s.count);
  if(s.duel)relayEvent(why==='pause'?'pause':'end',s,s.count>s.duel.mark);
- if(mode==='explore')X.speed=Math.max(1,Math.min(3,s.pace-.35));
+ if(mode==='explore')X.speed=trainingRetry(s.pace);
  if(mode==='libre')X.speed=1;
  showSeries();app.classList.remove('playing','perfect');app.classList.add('chainEnded');
  const title=titleOf(s.id),ranked=mode==='defi'||mode==='jour';
@@ -1574,7 +1594,7 @@ function finish(fromTap){
  if(mode==='defi'){D.combo=0;D.lives--;G.lifeDelta=-1;META.dfail=(META.dfail||0)+1;}
  if(mode==='explore'){
   finishAttempt(G.id,false,G.score);
-  X.speed=Math.max(1,X.speed-.35);X.rec=false;
+  X.speed=trainingRetry(X.speed);X.rec=false;
   clearTimeout(autoT);autoT=setTimeout(()=>{if(mode==='explore'&&state==='RESULT'&&$('ov').hidden&&$('home').hidden){newRound();begin();}},1700);
  }
  if(mode==='jour'){JD.res.push({id:G.id,score:passed?G.score:0,ok:passed});META.jour.res=JD.res;saveMeta();}
