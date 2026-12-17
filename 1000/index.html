@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#070709">
 <link rel="preload" href="classiques.js?v=5" as="script">
 <link rel="icon" type="image/png" href="/jour/icone.png">
-<title>1.000 · 40 jeux d’adresse gratuits et un défi par jour</title>
-<meta name="description" content="Joue à 40 mini-jeux gratuits dans ton navigateur. Relève les cinq défis du jour ou transmets ta meilleure série à un ami, sans installer d’application.">
+<title>1.000 · 42 jeux d’adresse gratuits et un défi par jour</title>
+<meta name="description" content="Joue à 42 mini-jeux gratuits dans ton navigateur. Relève les cinq défis du jour ou transmets ta meilleure série à un ami, sans installer d’application.">
 <meta property="og:image" content="https://jeux.eviteclux.com/og/og-1000.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -17,7 +17,7 @@
 <meta name="twitter:image" content="https://jeux.eviteclux.com/og/og-1000.png">
 <meta property="og:url" content="https://jeux.eviteclux.com/1000/">
 <meta property="og:title" content="1.000 — On te défie. Tu fais mieux ?">
-<meta property="og:description" content="40 jeux, un seul doigt. Gratuit, sans appli. Bats le score de ton pote.">
+<meta property="og:description" content="42 jeux, un seul doigt. Gratuit, sans appli. Bats le score de ton pote.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;900&display=swap" rel="stylesheet">
@@ -283,8 +283,10 @@ const GAME_IDS=["tangent_shot","bridge","wire","flipper","brake","ghost_fit","ca
 // old index -> index of the same game, or of the next game still in the journey
 const mapIdx=(old,i)=>{for(let k=i;k<old.length;k++){const n=GAME_IDS.indexOf(old[k]);if(n>=0)return[n,k===i];}return[0,false];};
 const LAB_IDS=new Set(["snake","tetris","brake","split","drop","gravity","ribbon","wire","memory","sort","deflect","echo","bridge","flipper","chain","tether","catcher","landing","prism","curve","balance"]);
-for(const id of ['pulse','hachette','circuit'])LAB_IDS.add(id);
+for(const id of ['pulse','hachette','circuit','arc_reflex','arc_darts'])LAB_IDS.add(id);
 const R={
+ arc_reflex:{label:'RÉFLEXE',unit:'ms',strict:650,min:430,lvl:110},
+ arc_darts:{label:'FLÉCHETTES',unit:'ratio',strict:.65,min:.34,lvl:.15},
  hachette:{label:"HACHETTE",unit:"pts",strict:100,min:100,lvl:0},
  pulse:{label:"PULSE MATCH",unit:"ms",strict:165,min:94,lvl:20},
  circuit:{label:"CIRCUIT",unit:"pts",strict:100,min:100,lvl:0},
@@ -322,6 +324,8 @@ const R={
  blind_zero:{label:"BLIND ZERO",unit:"ms",strict:150,min:60,assist:10,tighten:6,lvl:5,maxAssist:65,range:1250,instruction:"TAP AS CLOSE TO 0.00 AS POSSIBLE"}
 };
 const HELP={
+ arc_reflex:['ATTENDS LE SIGNAL TOUCHE !','Touche dès que le signal apparaît. Ne touche pas sur ATTENDS ou PIÈGE. Espace au clavier.'],
+ arc_darts:['FIXE LA HAUTEUR, PUIS LA LARGEUR.','Deux touches pour viser le centre de la cible. Espace au clavier.'],
  hachette:['TOUCHE DU CÔTÉ SANS BRANCHE.','Regarde le rondin du bas. Une fois l’objectif atteint, les indices disparaissent. Au clavier, utilise ← et →.'],
  pulse:['MAINTIENS DANS LA ZONE TURQUOISE.','Appuie à l’entrée du curseur et relâche à la sortie. Tu peux aussi garder la barre espace enfoncée.'],
  circuit:['RELIE LES DEUX BORNES.','Touche une case pour la faire pivoter et amène le courant jusqu’au point orange. Flèches et espace au clavier.'],
@@ -473,6 +477,25 @@ const pingpong=(t,len)=>{const m=t%(2*len);return m<len?m:2*len-m;};
 // Three free-play games. None changes the ranked course or the daily draw.
 function rounded(ctx,x,y,w,h,r){if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h);}
 const freeGames=[
+ // LYRA fusion v1: adaptations from arcade Reflex and Darts; scores use new IDs.
+ {id:"arc_reflex",
+free:true,
+maxT:6500,
+init(L,sp,g){const go=1100+playRandom()*1400,limit=[650,530,430][L]/Math.min(1.25,sp);return {go,limit,tol:limit,decoy:L>0&&playRandom()<.5?go-550:-1,done:false};},
+down(s,t,g){if(s.done)return;s.done=true;const e=t-s.go;g.finish({err:e>=0&&e<=s.limit?e:Infinity,tol:s.tol,detail:e<0?'TROP TÔT':e>s.limit?'TROP LENT':Math.round(e)+' MS'});},
+update(s,t,dt,g){if(!s.done&&t>s.go+s.limit){s.done=true;g.finish({err:Infinity,tol:s.tol,detail:'TROP LENT'});}},
+draw(s,x,g,t){const cx=g.W/2,cy=g.H*.53,r=Math.min(g.W*.32,g.H*.16),on=t>=s.go&&t<=s.go+s.limit,trap=s.decoy>=0&&t>=s.decoy&&t<s.decoy+220;
+  x.save();x.fillStyle=on?'#D4FF00':trap?'#B69BFF':'#FF657C';x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);x.fill();x.fillStyle='#11151b';x.textAlign='center';x.textBaseline='middle';x.font='900 '+Math.min(24,r*.23)+'px system-ui';x.fillText(on?'TOUCHE !':trap?'PIÈGE':'ATTENDS',cx,cy);x.fillStyle='#fff';x.font='700 14px system-ui';x.fillText('Attends le signal TOUCHE !',cx,cy+r+28);x.restore();}},
+ {id:"arc_darts",
+free:true,
+maxT:12000,
+init(L,sp,g){return {L,tol:[.65,.48,.34][L],speed:[1.65,2.1,2.6][L]*Math.min(1.35,sp),phase:0,phi0:playRandom()*Math.PI*2,phi1:playRandom()*Math.PI*2,lockedAt:0,ay:0,ax:0,done:false};},
+pos(s,t){return Math.sin((t-(s.phase?s.lockedAt:0))/1000*s.speed+(s.phase?s.phi1:s.phi0))*1.18;},
+down(s,t,g){if(s.done)return;const p=this.pos(s,t);if(!s.phase){s.ay=p;s.phase=1;s.lockedAt=t;return;}s.ax=p;s.done=true;const e=Math.hypot(s.ax,s.ay);g.finish({err:e<=1?e:Infinity,tol:s.tol,detail:e<=1?'ÉCART '+Math.round(e*100)+' % DU RAYON':'HORS CIBLE'});},
+update(){},
+draw(s,x,g,t){const cx=g.W/2,cy=g.H*.52,r=Math.min(g.W*.31,g.H*.18),pos=this.pos(s,t)*r;
+  x.save();for(const [f,c] of [[1,'#314055'],[s.tol,'#536c28'],[s.tol*.2,'#D4FF00']]){x.fillStyle=c;x.beginPath();x.arc(cx,cy,r*f,0,Math.PI*2);x.fill();}
+  x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();const y=cy+(s.phase?s.ay*r:pos);x.moveTo(cx-r*1.3,y);x.lineTo(cx+r*1.3,y);if(s.phase){const xx=cx+(s.done?s.ax*r:pos);x.moveTo(xx,cy-r*1.3);x.lineTo(xx,cy+r*1.3);}x.stroke();x.fillStyle='#fff';x.font='800 16px system-ui';x.textAlign='center';x.fillText(s.phase?'FIXE LA LARGEUR':'FIXE LA HAUTEUR',cx,cy+r+40);x.restore();}},
  {id:'hachette',free:true,maxT:25000,
   init(L,sp,g){
    const n=[7,10,14][L], sides=[];
@@ -1037,14 +1060,14 @@ const app=$('app'),mech=$('mech'),views=$('views');
 // The menu is independent of the ranked arrays and indices used by existing saves.
 const PICKS=['hachette','snake','circuit','pulse'];
 const REVIVED=['gap','match','needle'];
-const ADDITIONS=['hachette','circuit','pulse'];
+const ADDITIONS=['hachette','circuit','pulse','arc_reflex','arc_darts'];
 const FREE_IDS=[...ADDITIONS,...REVIVED,...DEFI_ORDER];
 const categories=[
- ['Réflexes','#ffad73','✦',['hachette','snake','sort','flipper','catcher','tetris','chain','gravity','landing','knife']],
+ ['Réflexes','#ffad73','✦',['hachette','snake','sort','flipper','catcher','tetris','chain','gravity','landing','knife','arc_reflex']],
  ['Logique & mémoire','#c3acff','◈',['circuit','memory','deflect','ghost_fit','prism','blind_zero']],
  ['Rythme','#76deff','∿',['pulse','time','echo','ripple_lock','balance','circle','needle']],
  ['Trajectoire','#d4ff66','◒',['curve','wire','tangent_shot','tether','bridge','brake','lead_drop','stick','helix']],
- ['Précision','#ff9fbf','◎',['gap','match','split','ribbon','stop','drop','color','stack']]
+ ['Précision','#ff9fbf','◎',['gap','match','split','ribbon','stop','drop','color','stack','arc_darts']]
 ];
 const category=id=>categories.find(row=>row[3].includes(id))||categories[4];
 const catalogueIds=()=>[...FREE_IDS,...(window.__cl?.ORDER||[])];
@@ -1433,7 +1456,7 @@ function endSeries(why,detail=''){
   <button id="relaySend" class="relaySend">${s.count?'Défier un ami':'Inviter un ami'} <span>↗</span></button>
   <div class="chainPair"><button id="relayCopy">Copier le lien</button><button id="relayLocal">${ranked?'WhatsApp':'Passer le téléphone'}</button></div>
   <div id="copyNote" role="status"></div>
-  <div class="chainPair subtle"><button id="chainHome">${ranked?'Accueil':'Les 40 jeux'}</button><button id="freestar">${info(s.id).star?'♥ Favori':'♡ Ajouter aux favoris'}</button></div>`;
+  <div class="chainPair subtle"><button id="chainHome">${ranked?'Accueil':'Les '+catalogueIds().length+' jeux'}</button><button id="freestar">${info(s.id).star?'♥ Favori':'♡ Ajouter aux favoris'}</button></div>`;
  $('chainCard').hidden=false;$('chainCard').scrollTop=0;
  $('freeagain').addEventListener('click',()=>{
   if(series!==s||performance.now()-resAt<320)return;
